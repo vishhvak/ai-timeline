@@ -111,6 +111,11 @@ export type LifelineMode = "auto" | "page" | "embed"
 export interface LifelineProps {
   markers: LifelineMarker[]
   birthYear: number
+  /**
+   * Names for the two rows in the left gutter. Defaults suit a year axis;
+   * the monthly rail passes "Year" and "Month".
+   */
+  axisLabels?: { upper: string; lower: string }
   className?: string
   title?: string
   mode?: LifelineMode

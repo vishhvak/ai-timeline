@@ -259,6 +259,230 @@
     "https://openai.com/index/chatgpt/": {
       "title": "ChatGPT",
       "summary": "A research preview, put on the web for free. Everything changed in a week."
+    },
+    "https://ai.meta.com/blog/yann-lecun-ai-model-i-jepa/": {
+      "title": "LeCun proposes JEPA",
+      "summary": "Predict representations, not pixels or tokens."
+    },
+    "https://arxiv.org/abs/2201.02177": {
+      "title": "Grokking",
+      "summary": "A network can memorize data, then later suddenly generalize."
+    },
+    "https://arxiv.org/abs/2205.14135": {
+      "title": "FlashAttention",
+      "summary": "Made exact attention on long sequences fast enough to use."
+    },
+    "https://github.blog/news-insights/product-news/github-copilot-is-generally-available-to-all-developers/": {
+      "title": "GitHub Copilot",
+      "summary": "Left preview for a $10/month plan, went mainstream."
+    },
+    "https://transformer-circuits.pub/2022/toy_model/index.html": {
+      "title": "Superposition",
+      "summary": "Neurons pack in more features than they have room for."
+    },
+    "https://openai.com/index/dall-e-now-available-without-waitlist/": {
+      "title": "DALL-E 2",
+      "summary": "No more waitlist: AI image generation went mainstream."
+    },
+    "https://arxiv.org/abs/2210.03629": {
+      "title": "ReAct",
+      "summary": "Mixed reasoning with tool calls, the template every LLM agent copied."
+    },
+    "https://www.bis.doc.gov/index.php/documents/about-bis/newsroom/press-releases/3158-2022-10-07-bis-press-release-advanced-computing-and-semiconductor-manufacturing-controls-final/file": {
+      "title": "US chip export controls",
+      "summary": "Cut China off from advanced AI chips overnight."
+    },
+    "https://www.perplexity.ai/hub/blog/announcing-our-series-a-funding-round-and-mobile-app-launch": {
+      "title": "Perplexity",
+      "summary": "Pioneered citation backed AI search, later copied by Google."
+    },
+    "https://arxiv.org/abs/2212.08073": {
+      "title": "Constitutional AI",
+      "summary": "Trained on AI feedback against written rules, not human labels."
+    },
+    "https://mistral.ai/about": {
+      "title": "Mistral AI founded",
+      "summary": "DeepMind and Meta alumni launch a European open weight rival."
+    },
+    "https://arxiv.org/abs/2304.15004": {
+      "title": "Emergent abilities: a mirage?",
+      "summary": "Argued the leaps are a measurement artifact, not real jumps."
+    },
+    "https://blog.google/products/search/generative-ai-search/": {
+      "title": "Google's Search Generative Experience",
+      "summary": "First test of AI answers replacing blue links."
+    },
+    "https://www.anthropic.com/news/claude-2": {
+      "title": "Claude 2",
+      "summary": "First time anyone could sign up and chat with Claude in a browser."
+    },
+    "https://arxiv.org/abs/2309.08600": {
+      "title": "Sparse Autoencoders",
+      "summary": "Found interpretable features hidden inside a model's activations."
+    },
+    "https://openai.com/index/chatgpt-can-now-see-hear-and-speak/": {
+      "title": "ChatGPT gets voice and vision",
+      "summary": "Turned it from a text box into something you could talk to."
+    },
+    "https://www.federalregister.gov/documents/2023/11/01/2023-24283/safe-secure-and-trustworthy-development-and-use-of-artificial-intelligence": {
+      "title": "Biden's AI executive order",
+      "summary": "First major US rules requiring safety tests on powerful models."
+    },
+    "https://g7.utoronto.ca/summit/2023hiroshima/231030-ai-code-of-conduct.html": {
+      "title": "G7 AI Code of Conduct",
+      "summary": "First voluntary international guidelines for AI developers."
+    },
+    "https://blogs.microsoft.com/blog/2023/01/23/microsoftandopenaiextendpartnership/": {
+      "title": "Microsoft extends OpenAI deal",
+      "summary": "More billions for exclusive Azure rights to OpenAI."
+    },
+    "https://blog.google/products/gemini/bard-gemini-advanced-app/": {
+      "title": "Bard becomes Gemini",
+      "summary": "Unified Google's chatbot branding, with a dedicated app."
+    },
+    "https://ai.meta.com/blog/v-jepa-yann-lecun-ai-model-video-joint-embedding-predictive-architecture/": {
+      "title": "V-JEPA",
+      "summary": "A non-generative video model that learns physical intuition."
+    },
+    "https://cognition.com/blog/introducing-devin": {
+      "title": "Devin",
+      "summary": "Previewed AI agents that plan and run coding tasks alone."
+    },
+    "https://www.europarl.europa.eu/news/en/press-room/20240308IPR19015/artificial-intelligence-act-meps-adopt-landmark-law": {
+      "title": "EU AI Act passes",
+      "summary": "The world's first comprehensive AI law clears its final hurdle."
+    },
+    "https://www.cnbc.com/2024/04/18/meta-ai-assistant-comes-to-whatsapp-instagram-facebook-and-messenger.html": {
+      "title": "Meta AI goes broad",
+      "summary": "Default assistant across WhatsApp, Instagram, and Facebook."
+    },
+    "https://blog.google/products/search/generative-ai-google-search-may-2024/": {
+      "title": "AI Overviews",
+      "summary": "AI written summaries became the default US Google result."
+    },
+    "https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html": {
+      "title": "Golden Gate Claude",
+      "summary": "Found real interpretable features, then steered Claude to obsess over a bridge."
+    },
+    "https://www.apple.com/newsroom/2024/06/introducing-apple-intelligence-for-iphone-ipad-and-mac/": {
+      "title": "Apple Intelligence",
+      "summary": "Apple's first system-wide AI push, plus a rebuilt Siri."
+    },
+    "https://arxiv.org/abs/2408.03314": {
+      "title": "Test-time compute scaling",
+      "summary": "More thinking at inference beat a 14x bigger model."
+    },
+    "https://ssi.inc/updates": {
+      "title": "SSI raises $1B",
+      "summary": "A ten-person lab, no product, funded on Sutskever's name."
+    },
+    "https://www.nobelprize.org/prizes/physics/2024/press-release/": {
+      "title": "Hinton and Hopfield win a Nobel",
+      "summary": "Neural network physics honored as foundational to AI."
+    },
+    "https://www.nobelprize.org/prizes/chemistry/2024/press-release/": {
+      "title": "AlphaFold wins a Nobel",
+      "summary": "DeepMind's protein predictor solves a 50-year puzzle."
+    },
+    "https://www.anthropic.com/news/model-context-protocol": {
+      "title": "Model Context Protocol",
+      "summary": "Became the standard plumbing linking AI tools to data."
+    },
+    "https://openai.com/index/sora-is-here/": {
+      "title": "Sora",
+      "summary": "First widely available text-to-video generator from a major lab."
+    },
+    "https://api-docs.deepseek.com/news/news250120": {
+      "title": "DeepSeek R1",
+      "summary": "Open reasoning model matching OpenAI at a twentieth of the price."
+    },
+    "https://transformer-circuits.pub/2025/attribution-graphs/methods.html": {
+      "title": "Circuit Tracing",
+      "summary": "Traced an LLM's actual reasoning steps, not just its attention."
+    },
+    "https://openai.com/index/introducing-codex/": {
+      "title": "OpenAI Codex",
+      "summary": "Cloud agents that write code and open pull requests in parallel."
+    },
+    "https://www.anthropic.com/news/claude-4": {
+      "title": "Claude Code goes GA",
+      "summary": "Shipped as a product, hit $1B run-rate within months."
+    },
+    "https://cursor.com/blog/series-c": {
+      "title": "Cursor raises $900M",
+      "summary": "First hard proof AI coding tools were a real business."
+    },
+    "https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/": {
+      "title": "V-JEPA 2",
+      "summary": "A video-trained model plans robot actions on objects it's never seen."
+    },
+    "https://openai.com/index/introducing-gpt-5/": {
+      "title": "GPT-5",
+      "summary": "Reasoning became automatic, not a model you pick yourself."
+    },
+    "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/": {
+      "title": "California's SB 53",
+      "summary": "First US law forcing AI labs to publish safety plans."
+    },
+    "https://openai.com/index/sora-2/": {
+      "title": "Sora 2",
+      "summary": "Added synced audio, OpenAI's 'GPT-3.5 moment' for video."
+    },
+    "https://thinkingmachines.ai/news/": {
+      "title": "Tinker",
+      "summary": "Mira Murati's lab's first product: a fine-tuning API."
+    },
+    "https://openai.com/index/introducing-chatgpt-atlas/": {
+      "title": "ChatGPT Atlas",
+      "summary": "OpenAI's own browser, built to challenge Chrome."
+    },
+    "https://blog.google/products/gemini/gemini-3/": {
+      "title": "Gemini 3",
+      "summary": "Google's answer to GPT-5, with 650M monthly app users."
+    },
+    "https://www.anthropic.com/news/anthropic-acquires-bun-as-claude-code-reaches-usd1b-milestone": {
+      "title": "Claude Code hits $1B",
+      "summary": "Fastest agentic coding product to $1B; Anthropic buys Bun."
+    },
+    "https://www.technologyreview.com/2026/01/22/1131661/yann-lecuns-new-venture-ami-labs/": {
+      "title": "LeCun launches AMI Labs",
+      "summary": "A Paris lab betting on world models, not LLMs."
+    },
+    "https://www.anthropic.com/news/claude-new-constitution": {
+      "title": "Claude's new constitution",
+      "summary": "Anthropic rewrote the values and rules Claude is trained on."
+    },
+    "https://www.anthropic.com/news/statement-department-of-war": {
+      "title": "Anthropic vs the Department of War",
+      "summary": "A lab publicly resisted government terms for military use."
+    },
+    "https://updates.midjourney.com/v8-alpha/": {
+      "title": "Midjourney V8",
+      "summary": "A new image model, about 5x faster, with native 2K."
+    },
+    "https://openai.com/index/openai-to-acquire-astral/": {
+      "title": "OpenAI acquires Astral",
+      "summary": "Bought the uv and ruff tools its coding agents rely on."
+    },
+    "https://www.anthropic.com/news/fable-mythos-access": {
+      "title": "Anthropic pulls two models offline",
+      "summary": "A same-day export order cut them off worldwide."
+    },
+    "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/": {
+      "title": "OpenAI's Jalapeno chip",
+      "summary": "First custom inference chip, built with Broadcom in nine months."
+    },
+    "https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html": {
+      "title": "Induction heads",
+      "summary": "Found the circuit that learns from the prompt, and when it forms."
+    },
+    "https://blog.google/technology/ai/notebooklm-google-ai/": {
+      "title": "NotebookLM",
+      "summary": "An AI that only reads your own documents. Later, the podcasts."
+    },
+    "https://techcommunity.microsoft.com/blog/microsoft365copilotblog/microsoft-365-copilot-is-generally-available/3969331": {
+      "title": "Copilot in Office",
+      "summary": "AI arrived inside Word and Excel, where the work already was."
     }
   },
   "_exclude_readme": [
@@ -269,6 +493,8 @@
   "exclude": {
     "https://platform.openai.com/docs/models/gpt-3-5": "A docs page, not an announcement, and its compute 'record' is a 1.3x bump. It was taking the 2022 slot that ChatGPT's launch needed.",
     "https://x.com/alexwei_/status/1946477742855532918": "Both labs claimed IMO gold five days apart, both 5/6. Only DeepMind's was graded by IMO coordinators; OpenAI's was graded by medallists it engaged itself. Keeping the officially certified one.",
-    "https://platform.openai.com/docs/models/gpt-3.5-turbo": "Another docs page rather than an announcement. The 2023 story is ChatGPT's scale and GPT-4, not a model-card entry."
+    "https://platform.openai.com/docs/models/gpt-3.5-turbo": "Another docs page rather than an announcement. The 2023 story is ChatGPT's scale and GPT-4, not a model-card entry.",
+    "https://arxiv.org/abs/2211.05100": "BLOOM matters as open science, but on a 2-per-month budget it loses to the model releases around it, and its own summary is a paragraph.",
+    "https://www.nature.com/articles/s41586-023-06735-9": "GNoME is a materials-science result. Real, but off the spine of a timeline about AI systems rather than AI applied to one field."
   }
 }

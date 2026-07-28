@@ -1,4 +1,3 @@
-import { Lifeline } from "@/components/lifeline/lifeline"
 import {
   LifelineFooter,
   LifelineNav,
@@ -7,7 +6,8 @@ import {
 } from "@/components/lifeline-shell"
 import { LifelineLaneLegend } from "@/components/lifeline/lifeline-lane"
 import { ThemeSwitcher } from "@/components/theme-switcher"
-import { aiTimeline } from "@/lib/ai-timeline"
+import { TimelineZoom } from "@/components/timeline-zoom"
+import { aiTimelineMonths, aiTimelineYears } from "@/lib/ai-timeline"
 
 /**
  * The nav is load-bearing, not decoration: the rail measures its start from
@@ -15,7 +15,9 @@ import { aiTimeline } from "@/lib/ai-timeline"
  * LifelineShell. Remove the nav and the rail runs edge to edge instead.
  */
 export default function Page() {
-  const eventCount = aiTimeline.markers.reduce((n, m) => n + m.events.length, 0)
+  const countEvents = (record: { markers: { events: unknown[] }[] }) =>
+    record.markers.reduce((n, m) => n + m.events.length, 0)
+  const eventCount = countEvents(aiTimelineYears) + countEvents(aiTimelineMonths)
   const linkClass =
     "underline decoration-zinc-400 underline-offset-2 transition-colors hover:text-black dark:decoration-zinc-700 dark:hover:text-white"
 
@@ -33,22 +35,16 @@ export default function Page() {
         <ThemeSwitcher />
       </LifelineNav>
 
-      <LifelineStage>
-        <Lifeline
-          markers={aiTimeline.markers}
-          birthYear={aiTimeline.birthYear}
-          title={aiTimeline.name}
-          mode="page"
-          className="h-full"
-        />
+      <LifelineStage className="relative">
+        <TimelineZoom months={aiTimelineMonths} years={aiTimelineYears} />
       </LifelineStage>
 
       <LifelineFooter>
         <div className="flex w-full flex-col gap-3">
           <LifelineLaneLegend />
           <p className="text-[13px] leading-relaxed text-zinc-500">
-          {eventCount} events, {aiTimeline.birthYear} to {aiTimeline.endYear}.
-          Every line links to a primary source. Model, compute and cluster data
+            {eventCount} events, 2012 to 2026. Every line links to a primary
+            source. Model, compute and cluster data
           from{" "}
           <a
             href="https://epoch.ai/data"

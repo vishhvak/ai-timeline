@@ -36,6 +36,17 @@ const EXCLUDE = (() => {
 const START_YEAR = 2012
 const END_YEAR = 2026
 const MAX_PER_YEAR = 4
+
+/**
+ * The default view is monthly and starts at 2022, because that is where the
+ * story stops being annual: ChatGPT, GPT-4, the reasoning turn and everything
+ * since happen on a scale of weeks, and a single 2023 column cannot hold them.
+ * Older years stay on the year rail, one zoom-out away.
+ */
+const MONTH_START_YEAR = 2022
+const MONTH_LAST_INDEX = (END_YEAR - MONTH_START_YEAR) * 12 + 6 // through July 2026
+const MAX_PER_MONTH = 2
+const MAX_PER_LANE_PER_MONTH = 2
 /** No year may be all one colour. Keeps a year from becoming five funding rounds. */
 const MAX_PER_LANE_PER_YEAR = 2
 
@@ -144,6 +155,12 @@ function stripEmDashes(text) {
     .replace(/,\s*,/g, ",")
 }
 
+/** First URL in a field that may hold several, space-separated. */
+function firstUrl(value) {
+  const first = String(value || "").trim().split(/\s+/)[0]
+  return first.startsWith("http") ? first : ""
+}
+
 function tidy(text) {
   return stripEmDashes(String(text || "").replace(/\s+/g, " ").trim())
     // Researched summaries carry ASCII "--" as a dash substitute. Same house
@@ -189,8 +206,11 @@ function epochSentence(c) {
   // usually the best one-liner available for the row.
   // Epoch's notes field is free text and sometimes holds a stray character.
   // One row reached the rail with the summary "\". Require a real sentence.
+  // Epoch's notes run to 400 characters on some rows. Long enough to be a
+  // sentence, short enough to be a rail line, or fall back to the metric.
   const notes = (c.notes || "").trim()
-  if (notes.split(/\s+/).length >= 4 && /[a-z]{3}/i.test(notes)) {
+  const words = notes.split(/\s+/)
+  if (words.length >= 4 && words.length <= 22 && /[a-z]{3}/i.test(notes)) {
     return notes.replace(/([^.])$/, "$1.")
   }
   return `${c.metric}.`
@@ -218,7 +238,10 @@ function loadPool() {
         title: tidy(e.title),
         org: tidy(e.org),
         summary: tidy(e.summary),
-        url: e.url || "",
+        // A few researched rows carry two URLs in one field, space-separated.
+        // Left whole, the key never matches a curated entry and the href is
+        // invalid, so take the first and treat the rest as corroboration.
+        url: firstUrl(e.url),
         metric: tidy(e.metric),
         verified: Boolean(e.verified),
         // A first is a claim about precedence, so it is only worth its rank if
@@ -238,7 +261,7 @@ function loadPool() {
       title: tidy(c.title),
       org: tidy(c.org),
       summary: epochSentence(c),
-      url: c.link || "",
+      url: firstUrl(c.link),
       metric: tidy(c.metric),
       verified: true,
       tags: c.tags || [],
@@ -425,31 +448,54 @@ function dedupe(pool) {
   }))
 }
 
-function selectByYear(pool) {
-  const years = new Map()
+/**
+ * Bucket, rank inside the bucket, take the top N.
+ *
+ * `keyOf` decides the granularity: the year for the zoomed-out rail, the month
+ * index for the default one. Everything else (scoring, the lane cap, pinned
+ * events ignoring that cap) is identical, because the editorial rule does not
+ * change with the zoom level, only how much room each bucket has.
+ */
+function selectByBucket(pool, keyOf, maxPerBucket, maxPerLane) {
+  const buckets = new Map()
   for (const e of pool) {
-    if (!years.has(e.year)) years.set(e.year, [])
-    years.get(e.year).push(e)
+    const k = keyOf(e)
+    if (k === null) continue
+    if (!buckets.has(k)) buckets.set(k, [])
+    buckets.get(k).push(e)
   }
 
   const chosen = new Map()
-  for (const [year, items] of years) {
+  for (const [key, items] of buckets) {
     items.sort((a, b) => score(b) - score(a) || a.date.localeCompare(b.date))
     const picked = []
     const laneCount = {}
     for (const e of items) {
-      if (picked.length >= MAX_PER_YEAR) break
+      if (picked.length >= maxPerBucket) break
       const n = laneCount[e.lane] || 0
       // A pinned event ignores the lane cap: it is here because the story
       // needs it, not because its lane had room.
-      if (n >= MAX_PER_LANE_PER_YEAR && !isPinned(e)) continue
+      if (n >= maxPerLane && !isPinned(e)) continue
       laneCount[e.lane] = n + 1
       picked.push(e)
     }
-    chosen.set(year, picked.sort((a, b) => a.date.localeCompare(b.date)))
+    chosen.set(key, picked.sort((a, b) => a.date.localeCompare(b.date)))
   }
   return chosen
 }
+
+const selectByYear = (pool) =>
+  selectByBucket(pool, (e) => e.year, MAX_PER_YEAR, MAX_PER_LANE_PER_YEAR)
+
+/** Months since MONTH_START, so the axis stays the integer sequence the rail wants. */
+const monthIndex = (date) => {
+  const y = Number(date.slice(0, 4))
+  const m = Number(date.slice(5, 7))
+  const i = (y - MONTH_START_YEAR) * 12 + (m - 1)
+  return i >= 0 && i <= MONTH_LAST_INDEX ? i : null
+}
+
+const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 function companiesFor(events) {
   const found = new Map()
@@ -555,7 +601,6 @@ function emitEvent(e) {
 
 function emit(chosen) {
   const lines = []
-  lines.push(`import { defineLifeline, type LifelineMilestones } from "@/lib/lifeline-data"`)
   lines.push("")
   lines.push("/**")
   lines.push(" * GENERATED by scripts/build-timeline.mjs. Edit the sources, not this file:")
@@ -584,24 +629,110 @@ function emit(chosen) {
   }
 
   lines.push("}")
-  lines.push("")
-  lines.push("export const aiTimeline = defineLifeline({")
-  lines.push(`  slug: "ai",`)
-  lines.push(`  name: "Artificial Intelligence",`)
-  lines.push(`  birthYear: ${START_YEAR},`)
-  lines.push(`  endYear: ${END_YEAR},`)
-  lines.push(`  description: "From AlexNet to now, one year at a time.",`)
-  lines.push("  milestones,")
-  lines.push("})")
-  lines.push("")
   return lines.join("\n")
 }
+
+/**
+ * The monthly rail. The axis is an integer month index rather than a year, and
+ * `label` carries the name: the rail's own comment says the axis is "a year, or
+ * any sequential unit", which is what makes this possible without touching the
+ * component.
+ *
+ * January prints its year and every other month prints only its name, so the
+ * year reads as a band across the rail instead of repeating 55 times.
+ */
+function emitMonths(chosen) {
+  const lines = []
+  lines.push("const monthMilestones: LifelineMilestones = {")
+  for (let i = 0; i <= MONTH_LAST_INDEX; i++) {
+    const events = chosen.get(i) || []
+    if (!events.length) continue
+    const id = events[0].title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 28)
+    lines.push(`  ${i}: {`)
+    lines.push(`    id: ${q(id || `m-${i}`)},`)
+    const companies = companiesFor(events)
+    if (companies.length) {
+      lines.push(`    companies: [${companies.map((c) => `{ id: ${q(c.id)}, name: ${q(c.name)} }`).join(", ")}],`)
+    }
+    lines.push("    events: [")
+    for (const e of events) lines.push(emitEvent(e))
+    lines.push("    ],")
+    lines.push("  },")
+  }
+  lines.push("}")
+  return lines.join("\n")
+}
+
+const MONTH_LABELS = Array.from({ length: MONTH_LAST_INDEX + 1 }, (_, i) => {
+  const year = MONTH_START_YEAR + Math.floor(i / 12)
+  const month = i % 12
+  return { label: MONTH_NAMES[month], age: month === 0 || i === 0 ? String(year) : "" }
+})
 
 const pool = loadPool()
 const deduped = dedupe(pool)
 const chosen = selectByYear(deduped)
+const chosenMonths = selectByBucket(
+  deduped,
+  (e) => monthIndex(e.date),
+  MAX_PER_MONTH,
+  MAX_PER_LANE_PER_MONTH,
+)
 
-writeFileSync(resolve(ROOT, "lib/ai-timeline.ts"), emit(chosen), "utf8")
+const header = [
+  `import { defineLifeline, type LifelineMilestones } from "@/lib/lifeline-data"`,
+  "",
+  "/**",
+  " * GENERATED by scripts/build-timeline.mjs. Edit the sources, not this file:",
+  " *   data/research/*.json      primary-sourced events",
+  " *   data/derived/*.json       Epoch AI record-setters (CC-BY 4.0, epoch.ai)",
+  " *   data/curated/copy.json    display copy and exclusions",
+  " *",
+  " * Two rails from one pool. The monthly one is the default because the story",
+  " * since 2022 moves in weeks; the yearly one is the zoom-out that puts it in",
+  " * the context of the decade before it.",
+  " */",
+].join("\n")
+
+const footer = [
+  "",
+  "export const aiTimelineYears = defineLifeline({",
+  `  slug: "ai-years",`,
+  `  name: "Artificial Intelligence",`,
+  `  birthYear: ${START_YEAR},`,
+  `  endYear: ${END_YEAR},`,
+  `  description: "From AlexNet to now, one year at a time.",`,
+  "  milestones,",
+  "})",
+  "",
+  "const monthRecord = defineLifeline({",
+  `  slug: "ai-months",`,
+  `  name: "Artificial Intelligence",`,
+  "  birthYear: 0,",
+  `  endYear: ${MONTH_LAST_INDEX},`,
+  `  description: "Month by month, since ChatGPT.",`,
+  "  milestones: monthMilestones,",
+  "})",
+  "",
+  "/** Month names on the axis, the year only where it changes. */",
+  `const MONTH_LABELS = ${JSON.stringify(MONTH_LABELS)}`,
+  "",
+  "export const aiTimelineMonths = {",
+  "  ...monthRecord,",
+  "  markers: monthRecord.markers.map((marker) => ({",
+  "    ...marker,",
+  "    label: MONTH_LABELS[marker.year]?.label ?? String(marker.year),",
+  "    age: MONTH_LABELS[marker.year]?.age ?? \"\",",
+  "  })),",
+  "}",
+  "",
+].join("\n")
+
+writeFileSync(
+  resolve(ROOT, "lib/ai-timeline.ts"),
+  header + "\n" + emit(chosen) + "\n" + emitMonths(chosenMonths) + "\n" + footer,
+  "utf8",
+)
 
 let total = 0
 console.log(`pool ${pool.length} -> deduped ${deduped.length}\n`)

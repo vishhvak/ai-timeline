@@ -4,7 +4,18 @@ export const LIFELINE_STICKY_SHIELD_WIDTH =
   LIFELINE_LABEL_COLUMN_WIDTH + LIFELINE_LABEL_GAP
 export const LIFELINE_STICKY_LEFT = 20
 
-export function LifelineStickyLabels() {
+/**
+ * The two row names in the left gutter. They are props because the axis is not
+ * always years: the monthly rail puts the year in the top row and the month in
+ * the bottom, and hardcoding "+Yrs / Year" left it mislabelled.
+ */
+export function LifelineStickyLabels({
+  upper = "+Yrs",
+  lower = "Year",
+}: {
+  upper?: string
+  lower?: string
+} = {}) {
   return (
     <div
       className="relative"
@@ -13,13 +24,10 @@ export function LifelineStickyLabels() {
     >
       <div className="flex flex-col items-start text-left">
         <p className="mb-5 h-4 text-[11px] font-medium uppercase leading-4 tracking-[0.08em] text-zinc-500 transition-colors duration-300 dark:text-zinc-600">
-          {/* The rail has no birthday, so the stock "Age" row is relabelled:
-              this counts years since AlexNet, which is what birthYear is set
-              to. "Age 14" beside 2026 read as nonsense. */}
-          +Yrs
+          {upper}
         </p>
         <p className="mb-6 h-5 text-[11px] font-medium uppercase leading-5 tracking-[0.08em] text-zinc-500 transition-colors duration-300 dark:text-zinc-600">
-          Year
+          {lower}
         </p>
       </div>
     </div>
