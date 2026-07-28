@@ -22,11 +22,22 @@ import { fileURLToPath } from "node:url"
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const read = (p) => JSON.parse(readFileSync(resolve(ROOT, p), "utf8"))
 
+/** Curated exclusions, with the reason. See data/curated/copy.json. */
+const EXCLUDE = (() => {
+  try {
+    return JSON.parse(
+      readFileSync(resolve(ROOT, "data/curated/copy.json"), "utf8"),
+    ).exclude || {}
+  } catch {
+    return {}
+  }
+})()
+
 const START_YEAR = 2012
 const END_YEAR = 2026
-const MAX_PER_YEAR = 6
+const MAX_PER_YEAR = 4
 /** No year may be all one colour. Keeps a year from becoming five funding rounds. */
-const MAX_PER_LANE_PER_YEAR = 3
+const MAX_PER_LANE_PER_YEAR = 2
 
 /**
  * Events that appear whatever the scoring says, matched on a title substring.
@@ -43,11 +54,9 @@ const PINNED = [
   "Scaling Laws",
   "Few-Shot Learners",
   "GPT-3",
-  "Denoising Diffusion",
-  "ChatGPT",
+  "ChatGPT launches",
   "Chinchilla",
   "InstructGPT",
-  "Chain-of-Thought",
   "Stable Diffusion",
   "GPT-4",
   "EU AI Act",
@@ -55,8 +64,18 @@ const PINNED = [
   "Muse Spark",
 ]
 
-/** Lane weights. The Epoch compute staircase is the spine, so it outranks. */
+/**
+ * Lane weights.
+ *
+ * `firsts` outranks everything. Without it, 2026 filled with a contract
+ * dispute, a user-count announcement, a compute partnership and an ads
+ * pilot: six entries about what PEOPLE did about AI and not one about what a
+ * machine did. The rule, borrowed from somethingbig.ai/tracker, is that a
+ * first-ever capability, a problem open 25+ years falling, or an incident
+ * with confirmed real-world effect beats any launch, round or ruling.
+ */
 const LANE_SCORE = {
+  firsts: 9,
   capability: 5,
   research: 4,
   product: 4,
@@ -77,6 +96,11 @@ const TAG_SCORE = {
   "cluster-record": 3,
   founding: 2,
   funding: 0,
+  // Precedence claims, verified against a primary source. See LANE_SCORE.
+  "machine-first": 5,
+  "long-open-problem": 2,
+  "real-world-incident": 2,
+  "capability-first": 2,
 }
 
 /** Epoch org strings to the icon ids registered in components/lifeline/company-icon.tsx. */
@@ -108,8 +132,12 @@ const ORG_ICONS = [
  */
 function stripEmDashes(text) {
   return text
-    // Same short-trailing-phrase rule as the ASCII case below.
-    .replace(/\s+[—–]\s+((?:\S+\s+){0,2}\S+[.!?]?)$/, ": $1")
+    // A PAIR of dashes is parenthetical, so both become commas and the clause
+    // survives. Only a lone dash introduces a trailing phrase. Treating the
+    // second half of a pair as an introduction produced "convincing the field
+    // that deep CNNs, not hand-engineered features: were the future."
+    .replace(/\s+[—–]\s+([^—–]+?)\s+[—–]\s+/g, ", $1, ")
+    .replace(/^([^—–]*)\s+[—–]\s+((?:\S+\s+){0,2}\S+[.!?]?)$/, "$1: $2")
     .replace(/\s+[—–]\s+/g, ", ")
     .replace(/[—–]/g, "-")
     .replace(/\s+,/g, ",")
@@ -138,7 +166,8 @@ function tidy(text) {
 function epochSentence(c) {
   const tags = c.tags || []
   if (tags.includes("compute-record")) {
-    return c.jump
+    // A 1.0x "record" is a tie, and "1x the previous best" reads as nonsense.
+    return c.jump && c.jump >= 1.15
       ? `Took the training-compute record to ${c.metric.replace(" training compute", "")}, ${c.jump}x the previous best.`
       : `The largest training run on record at the time, at ${c.metric.replace(" training compute", "")}.`
   }
@@ -171,8 +200,16 @@ function epochSentence(c) {
 function loadPool() {
   const pool = []
 
-  for (const file of ["products", "policy", "papers", "frontier"]) {
-    const doc = read(`data/research/${file}.json`)
+  for (const file of ["products", "policy", "papers", "frontier", "firsts"]) {
+    // firsts.json is researched separately and may not exist yet on a fresh
+    // clone; the other four are required inputs.
+    let doc
+    try {
+      doc = read(`data/research/${file}.json`)
+    } catch {
+      if (file === "firsts") continue
+      throw new Error(`missing required input data/research/${file}.json`)
+    }
     for (const e of doc.events) {
       pool.push({
         date: e.date,
@@ -184,7 +221,10 @@ function loadPool() {
         url: e.url || "",
         metric: tidy(e.metric),
         verified: Boolean(e.verified),
-        tags: [],
+        // A first is a claim about precedence, so it is only worth its rank if
+        // someone actually loaded the page and saw it. An unverified one drops
+        // to an ordinary event rather than jumping the queue on assertion.
+        tags: e.first_kind && e.verified ? ["machine-first", e.first_kind] : [],
         source: `research:${file}`,
       })
     }
@@ -213,8 +253,12 @@ function loadPool() {
     // a bare figure ("4.8e17 training compute.") tells a reader nothing about
     // why it is there. Both are dropped rather than shown weakly.
     if (!e.url) return false
+    if (EXCLUDE[e.url]) return false
+    // A summary that is only a measurement, or only Epoch's own flag text,
+    // says nothing a reader can use.
     const bareMetric = /^[\d.,]+e?\d*\s+\w+(\s+\w+)?\.$/.test(e.summary)
-    return !bareMetric
+    const bareFlag = /^(historically significant|significant use|discretionary|sota improvement)\.?$/i.test(e.summary.trim())
+    return !bareMetric && !bareFlag
   })
 }
 
@@ -338,6 +382,37 @@ function dedupe(pool) {
     byKey.set(key, winner)
   }
 
+  // A second pass keyed on the URL. Two rows can describe one event under
+  // names too different for canonicalKey to connect: Epoch filed the Word2Vec
+  // paper and its small checkpoint separately, and pointed both AlphaGo rows
+  // at the single Nature paper, so 2013 listed Word2Vec twice and AlphaGo
+  // appeared in both 2015 and 2016. A shared primary source means one event.
+  // Build a fresh map rather than deleting from byKey while iterating it.
+  // The mutating version skipped entries and silently dropped GANs, ResNet
+  // and GPT-3 off the rail.
+  const byUrl = new Map()
+  const survivors = []
+  for (const e of byKey.values()) {
+    if (!e.url) {
+      survivors.push(e)
+      continue
+    }
+    const prior = byUrl.get(e.url)
+    if (!prior) {
+      byUrl.set(e.url, e)
+      continue
+    }
+    const winner = score(e) > score(prior) ? e : prior
+    const loser = winner === e ? prior : e
+    winner.tags = [...new Set([...winner.tags, ...loser.tags])]
+    winner.prose = winner.prose || loser.prose
+    winner.properTitle = winner.properTitle || loser.properTitle
+    byUrl.set(e.url, winner)
+  }
+  survivors.push(...byUrl.values())
+  byKey.clear()
+  for (const e of survivors) byKey.set(`${e.url}::${canonicalKey(e.title)}`, e)
+
   // Apply what survived the chain. Doing it here rather than inside the loop
   // means a row that merged four times still ends up with the one good
   // sentence, the readable name, and the primary citation.
@@ -388,7 +463,43 @@ function companiesFor(events) {
 
 const q = (s) => JSON.stringify(s)
 
+/**
+ * Display copy, keyed by primary-source URL. Researched summaries are written
+ * to explain and run 150 to 250 characters; the rail needs a line readable at
+ * a glance while scrubbing. See data/curated/copy.json.
+ */
+const CURATED = (() => {
+  try {
+    return read("data/curated/copy.json")
+  } catch {
+    return {}
+  }
+})()
+const COPY = CURATED.copy || {}
+
+/** Lines longer than this are what made the rail a wall of text. */
+const COPY_BUDGET = 110
+const uncurated = []
+
 function emitEvent(e) {
+  const override = COPY[e.url]
+  if (override) {
+    // Deliberately does NOT write back onto `e`. It did, and since the pinned
+    // audit runs after emit and matches on title, renaming "Generative
+    // Adversarial Networks" to "GANs" made the audit report it missing while
+    // it sat on the rail.
+    // A curated line is final: appending the metric would undo the edit.
+    return [
+      "        [",
+      `          { type: "link", value: ${q(override.title)}, href: ${q(e.url)} },`,
+      `          { type: "text", value: ${q(`. ${override.summary}`)} },`,
+      "        ],",
+    ].join("\n")
+  }
+  if (e.title.length + e.summary.length > COPY_BUDGET) {
+    uncurated.push(`${e.year}  ${e.title.length + e.summary.length}c  ${e.url}`)
+  }
+
   let summary = e.summary.replace(/\s*\.\s*$/, ".")
   // The measurement rides along after the sentence when the sentence does not
   // already contain it, so a reader gets the story and the number without the
@@ -397,7 +508,13 @@ function emitEvent(e) {
   // against a summary reading "...record to 2.6e24, 1.3x..." failed on the
   // word "training", and the line shipped the figure twice.
   const figure = (e.metric.match(/[\d.,]+e?[\d]*/) || [""])[0]
-  const alreadySaid = figure.length > 2 && summary.includes(figure)
+  const alreadySaid =
+    (figure.length > 2 && summary.includes(figure)) ||
+    // A non-numeric metric can BE the summary. Epoch rows tagged only
+    // "historical significance" with no usable note fell through to the metric
+    // for both fields and rendered "historically significant. historically
+    // significant."
+    summary.toLowerCase().replace(/\.$/, "") === e.metric.toLowerCase().replace(/\.$/, "")
   if (e.metric && !alreadySaid) summary = `${summary} ${e.metric}.`
   if (!e.url) return `        ${q(`${e.title}. ${summary}`)},`
   // Title carries the citation. A reader scanning the rail sees what happened
@@ -475,3 +592,11 @@ console.log(`\n${total} events on the rail -> lib/ai-timeline.ts`)
 const onRail = [...chosen.values()].flat()
 const missing = PINNED.filter((p) => !onRail.some((e) => isPinned({ ...e, title: e.title }) && (canonicalKey(e.title) === canonicalKey(p) || e.title.toLowerCase().includes(p.toLowerCase()))))
 console.log(missing.length ? `PINNED BUT MISSING: ${missing.join(", ")}` : "all pinned events present")
+if (uncurated.length) {
+  // Silence here would mean a long paragraph shipped unnoticed, which is the
+  // exact failure this file exists to prevent.
+  console.log(`\n${uncurated.length} events over ${COPY_BUDGET} chars with no entry in data/curated/copy.json:`)
+  for (const u of uncurated) console.log("  " + u)
+} else {
+  console.log(`every line within ${COPY_BUDGET} chars`)
+}

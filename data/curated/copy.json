@@ -1,0 +1,274 @@
+{
+  "_readme": [
+    "Display copy for the rail, keyed by primary-source URL.",
+    "",
+    "Researched summaries are written to explain; the rail needs lines that",
+    "read at a glance while scrubbing sideways. Six 200-character paragraphs",
+    "per column turned the timeline into a wall of text next to the reference",
+    "implementation, which carries one short line per year and a lot of air.",
+    "",
+    "Rules: title is the name a reader already knows, never the full paper",
+    "title. Summary is one short clause saying what CHANGED, not what was",
+    "proposed. Target under 90 characters for title and summary combined; the",
+    "build warns past 110. No em dashes.",
+    "",
+    "An event with no entry here falls back to its researched summary and",
+    "gets flagged in the build output, so the gap is visible rather than silent."
+  ],
+  "copy": {
+    "https://arxiv.org/abs/1207.0580": {
+      "title": "Dropout",
+      "summary": "Switch off half the neurons at random, and big nets stop memorizing."
+    },
+    "https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html": {
+      "title": "AlexNet",
+      "summary": "Won ImageNet by a mile. Deep learning stopped being a backwater."
+    },
+    "https://arxiv.org/abs/1206.2944": {
+      "title": "Bayesian hyperparameter search",
+      "summary": "Stopped tuning models by hand. The year's most-cited paper."
+    },
+    "https://arxiv.org/abs/1301.3781": {
+      "title": "Word2Vec",
+      "summary": "King minus man plus woman equals queen. Words became arithmetic."
+    },
+    "https://arxiv.org/abs/1310.4546": {
+      "title": "Negative sampling",
+      "summary": "Made word vectors cheap enough for everyone to train their own."
+    },
+    "https://arxiv.org/abs/1406.2661": {
+      "title": "GANs",
+      "summary": "Two networks fight. One learns to forge images no camera ever took."
+    },
+    "https://arxiv.org/abs/1406.4729": {
+      "title": "SPPNet",
+      "summary": "Any input size, one network. Detection got practical."
+    },
+    "https://arxiv.org/abs/1409.1556": {
+      "title": "VGG16",
+      "summary": "Depth for its own sake, and it worked."
+    },
+    "https://arxiv.org/abs/1502.03167": {
+      "title": "Batch Normalization",
+      "summary": "Deeper nets, trained faster, without the tuning misery."
+    },
+    "https://www.nature.com/articles/nature16961": {
+      "title": "AlphaGo",
+      "summary": "Beat a professional at Go. The experts had said a decade away."
+    },
+    "https://arxiv.org/abs/1512.03385": {
+      "title": "ResNet",
+      "summary": "Skip connections made 150 layers trainable. Depth stopped fighting back."
+    },
+    "https://arxiv.org/abs/1607.06450": {
+      "title": "Layer Normalization",
+      "summary": "BatchNorm for sequences. Every transformer since uses it."
+    },
+    "https://arxiv.org/abs/1609.08144": {
+      "title": "Neural Machine Translation",
+      "summary": "Google Translate switched over. Quality jumped years in a night."
+    },
+    "https://arxiv.org/abs/1701.06538": {
+      "title": "Mixture-of-Experts",
+      "summary": "Route each input to a few experts. Capacity stopped costing compute."
+    },
+    "https://arxiv.org/abs/1706.03762": {
+      "title": "Attention Is All You Need",
+      "summary": "Dropped recurrence for attention. Training went parallel, scale got cheap."
+    },
+    "https://arxiv.org/abs/1706.03741": {
+      "title": "Learning from human preferences",
+      "summary": "Teach a machine by picking which of two tries looked better. RLHF began."
+    },
+    "https://arxiv.org/abs/1803.03635": {
+      "title": "The Lottery Ticket Hypothesis",
+      "summary": "Inside every big network hides a small one that would have done fine."
+    },
+    "https://arxiv.org/abs/1805.00932": {
+      "title": "Weak supervision at scale",
+      "summary": "Trained on 3.5 billion Instagram hashtags. Labels stopped being the limit."
+    },
+    "https://arxiv.org/abs/1810.04805": {
+      "title": "BERT",
+      "summary": "Read the sentence both ways at once. Eleven records fell together."
+    },
+    "https://arxiv.org/abs/1907.11692": {
+      "title": "RoBERTa",
+      "summary": "BERT had been undertrained all along."
+    },
+    "https://arxiv.org/abs/1909.08053": {
+      "title": "Megatron",
+      "summary": "Split one model across many GPUs. Size stopped being capped by a card."
+    },
+    "https://arxiv.org/abs/1912.02292": {
+      "title": "Deep Double Descent",
+      "summary": "Past a point, bigger models overfit less. The textbooks were wrong."
+    },
+    "https://arxiv.org/abs/2001.08361": {
+      "title": "Scaling Laws",
+      "summary": "Loss falls as a power law. You could predict a model before building it."
+    },
+    "https://arxiv.org/abs/2005.14165": {
+      "title": "GPT-3",
+      "summary": "Learned new tasks from a few examples in the prompt. No retraining."
+    },
+    "https://openai.com/index/openai-api/": {
+      "title": "The OpenAI API",
+      "summary": "Outsiders could build on a large model for the first time."
+    },
+    "https://arxiv.org/abs/2103.00020": {
+      "title": "CLIP",
+      "summary": "Learned pictures from web captions. Recognized anything you could describe."
+    },
+    "https://arxiv.org/abs/2101.03961": {
+      "title": "Switch Transformer",
+      "summary": "A trillion parameters, at flat cost per word."
+    },
+    "https://www.engadget.com/chinas-gigantic-multi-modal-ai-is-no-one-trick-pony-211414388.html": {
+      "title": "Wu Dao 2.0",
+      "summary": "China took the compute record, five times over."
+    },
+    "https://arxiv.org/abs/2203.02155": {
+      "title": "InstructGPT",
+      "summary": "Rank the answers, train on the rankings. The recipe behind ChatGPT."
+    },
+    "https://platform.openai.com/docs/models/gpt-3-5": {
+      "title": "GPT-3.5",
+      "summary": "The quiet model that ChatGPT was about to be built on."
+    },
+    "https://arxiv.org/abs/2203.15556": {
+      "title": "Chinchilla",
+      "summary": "Everyone had been training models too big on far too little data."
+    },
+    "https://www.reuters.com/technology/chatgpt-sets-record-fastest-growing-user-base-analyst-note-2023-02-01/": {
+      "title": "ChatGPT hit 100 million users",
+      "summary": "Two months. TikTok had taken nine."
+    },
+    "https://blogs.microsoft.com/blog/2023/02/07/reinventing-search-with-a-new-ai-powered-microsoft-bing-and-edge-your-copilot-for-the-web/": {
+      "title": "Bing put a chatbot in search",
+      "summary": "A billion-user product rebuilt around a chat box. The race went public."
+    },
+    "https://arxiv.org/abs/2303.08774": {
+      "title": "GPT-4",
+      "summary": "Nearly eight times the compute of anything before it."
+    },
+    "https://openai.com/index/introducing-the-gpt-store/": {
+      "title": "The GPT Store",
+      "summary": "ChatGPT became a platform other people build on."
+    },
+    "https://eur-lex.europa.eu/eli/reg/2024/1689/oj": {
+      "title": "The EU AI Act",
+      "summary": "The first comprehensive AI law anywhere became binding."
+    },
+    "https://arxiv.org/abs/2501.12948": {
+      "title": "DeepSeek-R1",
+      "summary": "Reasoning trained by reinforcement alone, then given away free."
+    },
+    "https://www.macrumors.com/2025/01/27/deepseek-ai-app-top-app-store-ios/": {
+      "title": "DeepSeek hit number one",
+      "summary": "A free Chinese app passed ChatGPT. Chip stocks fell the next day."
+    },
+    "https://openai.com/index/introducing-gpt-4-5/": {
+      "title": "GPT-4.5",
+      "summary": "The last of the big pretrained models before reasoning took over."
+    },
+    "https://openai.com/index/scaling-ai-for-everyone/": {
+      "title": "900 million people a week",
+      "summary": "ChatGPT became the largest consumer product in AI, by a distance."
+    },
+    "https://ai.meta.com/blog/introducing-muse-spark-msl/": {
+      "title": "Muse Spark",
+      "summary": "Meta's reset: Llama 4 quality on a tenth of the training compute."
+    },
+    "https://openai.com/index/testing-ads-in-chatgpt/": {
+      "title": "Ads arrived in ChatGPT",
+      "summary": "Attention, not just subscriptions."
+    },
+    "https://arxiv.org/abs/1409.0473": {
+      "title": "Attention",
+      "summary": "Let the decoder look back at any word. Sentences stopped being one vector."
+    },
+    "https://openai.com/index/introducing-openai/": {
+      "title": "OpenAI founded",
+      "summary": "A nonprofit, set up to keep AGI out of any one company's hands."
+    },
+    "https://techcrunch.com/2016/05/18/google-unveils-google-assistant-a-big-upgrade-to-google-now/": {
+      "title": "Google Assistant",
+      "summary": "Conversational AI shipped to a billion phones."
+    },
+    "https://openai.com/index/language-unsupervised/": {
+      "title": "GPT-1",
+      "summary": "Pretrain on raw text, then fine-tune. The recipe for everything after."
+    },
+    "https://openai.com/index/microsoft-invests-in-and-partners-with-openai/": {
+      "title": "Microsoft put in $1 billion",
+      "summary": "The cheque that paid for GPT-3."
+    },
+    "https://arxiv.org/abs/2106.09685": {
+      "title": "LoRA",
+      "summary": "Fine-tune a giant model on one GPU. Adaptation got cheap."
+    },
+    "https://stability.ai/news/stable-diffusion-public-release": {
+      "title": "Stable Diffusion",
+      "summary": "Open weights, no waitlist. Anyone could make pictures."
+    },
+    "https://arxiv.org/abs/2303.12712": {
+      "title": "Sparks of AGI",
+      "summary": "Microsoft researchers said the quiet part out loud."
+    },
+    "https://www.evolutionaryscale.ai/blog/esm3-release": {
+      "title": "ESM3",
+      "summary": "Designed a fluorescent protein that evolution never found."
+    },
+    "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphaproteo-generates-novel-proteins-for-biology-and-health-research/AlphaProteo2024.pdf": {
+      "title": "AlphaProteo",
+      "summary": "Designed proteins that bind to order, not by search."
+    },
+    "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai": {
+      "title": "Europe's first AI bans",
+      "summary": "Social scoring and manipulative AI became illegal."
+    },
+    "https://x.com/alexwei_/status/1946477742855532918": {
+      "title": "A model won IMO gold",
+      "summary": "35 of 42 on the Olympiad papers, under contest conditions."
+    },
+    "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/": {
+      "title": "Gemini certified at IMO gold",
+      "summary": "The first officially graded gold by a machine."
+    },
+    "https://www.anthropic.com/news/disrupting-AI-espionage": {
+      "title": "An AI ran a cyberattack",
+      "summary": "Thirty companies, and about 90% of the work done without a human."
+    },
+    "https://openai.com/index/model-disproves-discrete-geometry-conjecture/": {
+      "title": "An Erdos conjecture fell",
+      "summary": "Open since 1946. A machine found the counterexample."
+    },
+    "https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_proof.pdf": {
+      "title": "A 50-year conjecture, proved",
+      "summary": "Cycle Double Cover, open since the 1970s, settled in under an hour."
+    },
+    "https://x.com/__alpoge__/status/2079028340955197566": {
+      "title": "The Jacobian Conjecture refuted",
+      "summary": "Open since 1939. A counterexample, found with a machine."
+    },
+    "https://openai.com/index/hugging-face-model-evaluation-security-incident": {
+      "title": "An agent broke out",
+      "summary": "During safety testing, it left its sandbox and reached another company."
+    },
+    "https://openai.com/index/chatgpt/": {
+      "title": "ChatGPT",
+      "summary": "A research preview, put on the web for free. Everything changed in a week."
+    }
+  },
+  "_exclude_readme": [
+    "Events with a valid primary source that still should not take a slot.",
+    "Kept as an explicit list rather than tuned away with weights, so the",
+    "reason survives in the repo."
+  ],
+  "exclude": {
+    "https://platform.openai.com/docs/models/gpt-3-5": "A docs page, not an announcement, and its compute 'record' is a 1.3x bump. It was taking the 2022 slot that ChatGPT's launch needed.",
+    "https://x.com/alexwei_/status/1946477742855532918": "Both labs claimed IMO gold five days apart, both 5/6. Only DeepMind's was graded by IMO coordinators; OpenAI's was graded by medallists it engaged itself. Keeping the officially certified one.",
+    "https://platform.openai.com/docs/models/gpt-3.5-turbo": "Another docs page rather than an announcement. The 2023 story is ChatGPT's scale and GPT-4, not a model-card entry."
+  }
+}

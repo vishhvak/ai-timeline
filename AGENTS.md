@@ -35,6 +35,14 @@ Events carry `verified: true` only when someone loaded the page and saw the clai
 
 Epoch AI data is **CC-BY 4.0** — the attribution in the footer is a licence term, not a courtesy.
 
+## The `firsts` lane outranks everything
+
+Borrowed from [somethingbig.ai/tracker](https://somethingbig.ai/tracker). An event qualifies as a first when it is one of three things: a first-ever machine capability, the resolution of a problem open 25 years or more, or an incident with independently confirmed real-world effect. Launches, benchmarks, funding rounds and policy reactions never qualify.
+
+The distinction it draws is between what machines did and what people did about it, and it exists because the scoring failed without it: 2026 filled with a contract dispute, a user-count announcement, a compute partnership and an advertising pilot, six entries and not one about a machine doing something new.
+
+A `firsts` entry only gets its rank when `verified` is true. Precedence is a strong claim, so an unverified one drops back to competing as an ordinary event rather than jumping the queue on assertion alone.
+
 ## Selection rule
 
 Selectors in `scripts/extract-epoch.py` are record-setters, not rankings: an entry survives only if it beat the previous best on a measured axis at the moment it appeared, and it carries the multiple it jumped by. That turns 3,500 models into a staircase where each step justifies itself.
