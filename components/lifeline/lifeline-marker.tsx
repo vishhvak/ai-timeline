@@ -70,7 +70,7 @@ export const LifelineMarkerColumn = forwardRef<
             {age}
           </p>
 
-          <p className="mb-6 h-5 whitespace-nowrap text-[15px] font-medium leading-5 tabular-nums text-zinc-500 transition-colors duration-300 group-hover:text-black dark:group-hover:text-white">
+          <p className="lifeline-display mb-6 h-5 whitespace-nowrap text-[17px] leading-5 tracking-[-0.01em] tabular-nums text-zinc-500 transition-colors duration-300 group-hover:text-black dark:group-hover:text-white">
             {marker.label ?? marker.year}
           </p>
 

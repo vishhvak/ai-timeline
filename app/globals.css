@@ -20,8 +20,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-satoshi);
+  --font-display: var(--font-zodiak);
 }
 
 /* Stronger than the built-in CSS easings, which are too weak to read as
@@ -66,9 +66,9 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  /* create-next-app hardcodes Arial here, which silently overrode the Geist
-     face loaded in the layout for everything outside .lifeline-typeset. */
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  /* create-next-app hardcodes Arial here, which silently overrode the face
+     loaded in the layout for everything outside .lifeline-typeset. */
+  font-family: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
 }
 
 .lifeline-rail-intro {
@@ -98,16 +98,34 @@ body {
 }
 
 .lifeline-typeset {
-  --lifeline-font: var(--font-geist-sans, "Geist"), "Geist Fallback",
-    ui-sans-serif, system-ui, sans-serif;
+  --lifeline-font: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
   font-family: var(--lifeline-font);
+}
+
+/* The year heading each column, and the page title. Zodiak is the only place
+   a serif appears, which is what makes the years read as chapter markers
+   rather than as another data field. */
+.lifeline-display {
+  font-family: var(--font-zodiak), ui-serif, Georgia, serif;
+}
+
+/* Event copy runs 60 to 110 characters in a narrow column, so a single short
+   word stranded on the last line is common. `pretty` pulls it up. `balance`
+   would be wrong here: it is for headings, and browsers ignore it past a few
+   lines anyway. */
+.lifeline-typeset p {
+  text-wrap: pretty;
 }
 
 /* Every event on the rail is a citation, so the links are the densest thing on
    the page. Underline offset and a thin decoration keep them readable at 13px
    without the row turning into a wall of blue. */
 .lifeline-typeset a {
+  /* Position and thickness from the font's own metrics, and skip-ink so the
+     rule breaks around descenders instead of striking through them. */
+  text-underline-position: from-font;
   text-decoration-thickness: 1px;
+  text-decoration-skip-ink: auto;
   text-underline-offset: 2px;
   transition: color 160ms ease, text-decoration-color 160ms ease;
 }

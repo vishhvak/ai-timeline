@@ -223,7 +223,7 @@ const LifelineVerticalEntry = forwardRef<
             <RailTick />
           </div>
 
-          <p className="whitespace-nowrap text-[15px] font-medium leading-5 tabular-nums text-zinc-500 transition-colors duration-300 dark:text-zinc-400">
+          <p className="lifeline-display whitespace-nowrap text-[17px] leading-5 tracking-[-0.01em] tabular-nums text-zinc-500 transition-colors duration-300 dark:text-zinc-400">
             {marker.label ?? marker.year}
           </p>
         </div>

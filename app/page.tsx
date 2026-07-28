@@ -23,7 +23,7 @@ export default function Page() {
     <LifelineShell>
       <LifelineNav
         logo={
-          <span className="text-sm font-medium tracking-tight">
+          <span className="lifeline-display text-[15px] tracking-[-0.01em]">
             A short history of AI
           </span>
         }
