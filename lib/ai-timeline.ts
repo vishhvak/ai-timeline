@@ -12,314 +12,482 @@ const milestones: LifelineMilestones = {
   2012: {
     id: "improving-neural-networks-by",
     events: [
-        [
-          { type: "link", value: "Dropout", href: "https://arxiv.org/abs/1207.0580" },
-          { type: "text", value: ". Switch off half the neurons at random, and big nets stop memorizing." },
-        ],
-        [
-          { type: "link", value: "AlexNet", href: "https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" },
-          { type: "text", value: ". Won ImageNet by a mile. Deep learning stopped being a backwater." },
-        ],
-        [
-          { type: "link", value: "Bayesian hyperparameter search", href: "https://arxiv.org/abs/1206.2944" },
-          { type: "text", value: ". Stopped tuning models by hand. The year's most-cited paper." },
-        ],
+        {
+          text: [
+            { type: "link", value: "Dropout", href: "https://arxiv.org/abs/1207.0580" },
+            { type: "text", value: ". Switch off half the neurons at random, and big nets stop memorizing." },
+          ],
+          lane: "research",
+        },
+        {
+          text: [
+            { type: "link", value: "AlexNet", href: "https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" },
+            { type: "text", value: ". Won ImageNet by a mile. Deep learning stopped being a backwater." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "Bayesian hyperparameter search", href: "https://arxiv.org/abs/1206.2944" },
+            { type: "text", value: ". Stopped tuning models by hand. The year's most-cited paper." },
+          ],
+          lane: "capability",
+        },
     ],
   },
   2013: {
     id: "distbelief-nnlm",
     companies: [{ id: "google", name: "Google DeepMind" }],
     events: [
-        [
-          { type: "link", value: "Word2Vec", href: "https://arxiv.org/abs/1301.3781" },
-          { type: "text", value: ". King minus man plus woman equals queen. Words became arithmetic." },
-        ],
-        [
-          { type: "link", value: "Negative sampling", href: "https://arxiv.org/abs/1310.4546" },
-          { type: "text", value: ". Made word vectors cheap enough for everyone to train their own." },
-        ],
+        {
+          text: [
+            { type: "link", value: "Word2Vec", href: "https://arxiv.org/abs/1301.3781" },
+            { type: "text", value: ". King minus man plus woman equals queen. Words became arithmetic." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "Negative sampling", href: "https://arxiv.org/abs/1310.4546" },
+            { type: "text", value: ". Made word vectors cheap enough for everyone to train their own." },
+          ],
+          lane: "capability",
+        },
     ],
   },
   2014: {
     id: "generative-adversarial-netwo",
     companies: [{ id: "microsoft", name: "Microsoft" }],
     events: [
-        [
-          { type: "link", value: "GANs", href: "https://arxiv.org/abs/1406.2661" },
-          { type: "text", value: ". Two networks fight. One learns to forge images no camera ever took." },
-        ],
-        [
-          { type: "link", value: "SPPNet", href: "https://arxiv.org/abs/1406.4729" },
-          { type: "text", value: ". Any input size, one network. Detection got practical." },
-        ],
-        [
-          { type: "link", value: "Attention", href: "https://arxiv.org/abs/1409.0473" },
-          { type: "text", value: ". Let the decoder look back at any word. Sentences stopped being one vector." },
-        ],
-        [
-          { type: "link", value: "VGG16", href: "https://arxiv.org/abs/1409.1556" },
-          { type: "text", value: ". Depth for its own sake, and it worked." },
-        ],
+        {
+          text: [
+            { type: "link", value: "GANs", href: "https://arxiv.org/abs/1406.2661" },
+            { type: "text", value: ". Two networks fight. One learns to forge images no camera ever took." },
+          ],
+          lane: "research",
+        },
+        {
+          text: [
+            { type: "link", value: "SPPNet", href: "https://arxiv.org/abs/1406.4729" },
+            { type: "text", value: ". Any input size, one network. Detection got practical." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "Attention", href: "https://arxiv.org/abs/1409.0473" },
+            { type: "text", value: ". Let the decoder look back at any word. Sentences stopped being one vector." },
+          ],
+          lane: "research",
+        },
+        {
+          text: [
+            { type: "link", value: "VGG16", href: "https://arxiv.org/abs/1409.1556" },
+            { type: "text", value: ". Depth for its own sake, and it worked." },
+          ],
+          lane: "capability",
+        },
     ],
   },
   2015: {
     id: "batch-normalization-accelera",
     companies: [{ id: "google", name: "Google DeepMind" }, { id: "microsoft", name: "Microsoft" }, { id: "openai", name: "OpenAI" }],
     events: [
-        [
-          { type: "link", value: "Batch Normalization", href: "https://arxiv.org/abs/1502.03167" },
-          { type: "text", value: ". Deeper nets, trained faster, without the tuning misery." },
-        ],
-        [
-          { type: "link", value: "AlphaGo", href: "https://www.nature.com/articles/nature16961" },
-          { type: "text", value: ". Beat a professional at Go. The experts had said a decade away." },
-        ],
-        [
-          { type: "link", value: "ResNet", href: "https://arxiv.org/abs/1512.03385" },
-          { type: "text", value: ". Skip connections made 150 layers trainable. Depth stopped fighting back." },
-        ],
-        [
-          { type: "link", value: "OpenAI founded", href: "https://openai.com/index/introducing-openai/" },
-          { type: "text", value: ". A nonprofit, set up to keep AGI out of any one company's hands." },
-        ],
+        {
+          text: [
+            { type: "link", value: "Batch Normalization", href: "https://arxiv.org/abs/1502.03167" },
+            { type: "text", value: ". Deeper nets, trained faster, without the tuning misery." },
+          ],
+          lane: "research",
+        },
+        {
+          text: [
+            { type: "link", value: "AlphaGo", href: "https://www.nature.com/articles/nature16961" },
+            { type: "text", value: ". Beat a professional at Go. The experts had said a decade away." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "ResNet", href: "https://arxiv.org/abs/1512.03385" },
+            { type: "text", value: ". Skip connections made 150 layers trainable. Depth stopped fighting back." },
+          ],
+          lane: "research",
+        },
+        {
+          text: [
+            { type: "link", value: "OpenAI founded", href: "https://openai.com/index/introducing-openai/" },
+            { type: "text", value: ". A nonprofit, set up to keep AGI out of any one company's hands." },
+          ],
+          lane: "policy",
+        },
     ],
   },
   2016: {
     id: "google-unveils-google-assist",
     companies: [{ id: "google", name: "Google DeepMind" }, { id: "meta", name: "Meta AI" }],
     events: [
-        [
-          { type: "link", value: "Google Assistant", href: "https://techcrunch.com/2016/05/18/google-unveils-google-assistant-a-big-upgrade-to-google-now/" },
-          { type: "text", value: ". Conversational AI shipped to a billion phones." },
-        ],
-        [
-          { type: "link", value: "Layer Normalization", href: "https://arxiv.org/abs/1607.06450" },
-          { type: "text", value: ". BatchNorm for sequences. Every transformer since uses it." },
-        ],
-        [
-          { type: "link", value: "DenseNet-264", href: "https://arxiv.org/abs/1608.06993" },
-          { type: "text", value: ". The most-cited AI paper published that year, at 43,094 citations." },
-        ],
-        [
-          { type: "link", value: "Neural Machine Translation", href: "https://arxiv.org/abs/1609.08144" },
-          { type: "text", value: ". Google Translate switched over. Quality jumped years in a night." },
-        ],
+        {
+          text: [
+            { type: "link", value: "Google Assistant", href: "https://techcrunch.com/2016/05/18/google-unveils-google-assistant-a-big-upgrade-to-google-now/" },
+            { type: "text", value: ". Conversational AI shipped to a billion phones." },
+          ],
+          lane: "product",
+        },
+        {
+          text: [
+            { type: "link", value: "Layer Normalization", href: "https://arxiv.org/abs/1607.06450" },
+            { type: "text", value: ". BatchNorm for sequences. Every transformer since uses it." },
+          ],
+          lane: "research",
+        },
+        {
+          text: [
+            { type: "link", value: "DenseNet-264", href: "https://arxiv.org/abs/1608.06993" },
+            { type: "text", value: ". The most-cited AI paper published that year, at 43,094 citations." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "Neural Machine Translation", href: "https://arxiv.org/abs/1609.08144" },
+            { type: "text", value: ". Google Translate switched over. Quality jumped years in a night." },
+          ],
+          lane: "capability",
+        },
     ],
   },
   2017: {
     id: "outrageously-large-neural-ne",
     companies: [{ id: "google", name: "Google DeepMind" }, { id: "openai", name: "OpenAI" }],
     events: [
-        [
-          { type: "link", value: "Mixture-of-Experts", href: "https://arxiv.org/abs/1701.06538" },
-          { type: "text", value: ". Route each input to a few experts. Capacity stopped costing compute." },
-        ],
-        [
-          { type: "link", value: "Attention Is All You Need", href: "https://arxiv.org/abs/1706.03762" },
-          { type: "text", value: ". Dropped recurrence for attention. Training went parallel, scale got cheap." },
-        ],
-        [
-          { type: "link", value: "Learning from human preferences", href: "https://arxiv.org/abs/1706.03741" },
-          { type: "text", value: ". Teach a machine by picking which of two tries looked better. RLHF began." },
-        ],
+        {
+          text: [
+            { type: "link", value: "Mixture-of-Experts", href: "https://arxiv.org/abs/1701.06538" },
+            { type: "text", value: ". Route each input to a few experts. Capacity stopped costing compute." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "Attention Is All You Need", href: "https://arxiv.org/abs/1706.03762" },
+            { type: "text", value: ". Dropped recurrence for attention. Training went parallel, scale got cheap." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "Learning from human preferences", href: "https://arxiv.org/abs/1706.03741" },
+            { type: "text", value: ". Teach a machine by picking which of two tries looked better. RLHF began." },
+          ],
+          lane: "research",
+        },
     ],
   },
   2018: {
     id: "the-lottery-ticket-hypothesi",
     companies: [{ id: "meta", name: "Meta AI" }, { id: "openai", name: "OpenAI" }, { id: "google", name: "Google DeepMind" }],
     events: [
-        [
-          { type: "link", value: "The Lottery Ticket Hypothesis", href: "https://arxiv.org/abs/1803.03635" },
-          { type: "text", value: ". Inside every big network hides a small one that would have done fine." },
-        ],
-        [
-          { type: "link", value: "Weak supervision at scale", href: "https://arxiv.org/abs/1805.00932" },
-          { type: "text", value: ". Trained on 3.5 billion Instagram hashtags. Labels stopped being the limit." },
-        ],
-        [
-          { type: "link", value: "GPT-1", href: "https://openai.com/index/language-unsupervised/" },
-          { type: "text", value: ". Pretrain on raw text, then fine-tune. The recipe for everything after." },
-        ],
-        [
-          { type: "link", value: "BERT", href: "https://arxiv.org/abs/1810.04805" },
-          { type: "text", value: ". Read the sentence both ways at once. Eleven records fell together." },
-        ],
+        {
+          text: [
+            { type: "link", value: "The Lottery Ticket Hypothesis", href: "https://arxiv.org/abs/1803.03635" },
+            { type: "text", value: ". Inside every big network hides a small one that would have done fine." },
+          ],
+          lane: "research",
+        },
+        {
+          text: [
+            { type: "link", value: "Weak supervision at scale", href: "https://arxiv.org/abs/1805.00932" },
+            { type: "text", value: ". Trained on 3.5 billion Instagram hashtags. Labels stopped being the limit." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "GPT-1", href: "https://openai.com/index/language-unsupervised/" },
+            { type: "text", value: ". Pretrain on raw text, then fine-tune. The recipe for everything after." },
+          ],
+          lane: "research",
+        },
+        {
+          text: [
+            { type: "link", value: "BERT", href: "https://arxiv.org/abs/1810.04805" },
+            { type: "text", value: ". Read the sentence both ways at once. Eleven records fell together." },
+          ],
+          lane: "capability",
+        },
     ],
   },
   2019: {
     id: "roberta-large",
     companies: [{ id: "meta", name: "Meta AI" }, { id: "openai", name: "OpenAI" }, { id: "microsoft", name: "Microsoft" }, { id: "nvidia", name: "NVIDIA" }],
     events: [
-        [
-          { type: "link", value: "RoBERTa", href: "https://arxiv.org/abs/1907.11692" },
-          { type: "text", value: ". BERT had been undertrained all along." },
-        ],
-        [
-          { type: "link", value: "Microsoft put in $1 billion", href: "https://openai.com/index/microsoft-invests-in-and-partners-with-openai/" },
-          { type: "text", value: ". The cheque that paid for GPT-3." },
-        ],
-        [
-          { type: "link", value: "Megatron", href: "https://arxiv.org/abs/1909.08053" },
-          { type: "text", value: ". Split one model across many GPUs. Size stopped being capped by a card." },
-        ],
-        [
-          { type: "link", value: "Deep Double Descent", href: "https://arxiv.org/abs/1912.02292" },
-          { type: "text", value: ". Past a point, bigger models overfit less. The textbooks were wrong." },
-        ],
+        {
+          text: [
+            { type: "link", value: "RoBERTa", href: "https://arxiv.org/abs/1907.11692" },
+            { type: "text", value: ". BERT had been undertrained all along." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "Microsoft put in $1 billion", href: "https://openai.com/index/microsoft-invests-in-and-partners-with-openai/" },
+            { type: "text", value: ". The cheque that paid for GPT-3." },
+          ],
+          lane: "policy",
+        },
+        {
+          text: [
+            { type: "link", value: "Megatron", href: "https://arxiv.org/abs/1909.08053" },
+            { type: "text", value: ". Split one model across many GPUs. Size stopped being capped by a card." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "Deep Double Descent", href: "https://arxiv.org/abs/1912.02292" },
+            { type: "text", value: ". Past a point, bigger models overfit less. The textbooks were wrong." },
+          ],
+          lane: "research",
+        },
     ],
   },
   2020: {
     id: "scaling-laws-for-neural-lang",
     companies: [{ id: "openai", name: "OpenAI" }, { id: "google", name: "Google DeepMind" }],
     events: [
-        [
-          { type: "link", value: "Scaling Laws", href: "https://arxiv.org/abs/2001.08361" },
-          { type: "text", value: ". Loss falls as a power law. You could predict a model before building it." },
-        ],
-        [
-          { type: "link", value: "Meena", href: "https://arxiv.org/abs/2001.09977" },
-          { type: "text", value: ". The largest training run on record at the time, at 1.1e23." },
-        ],
-        [
-          { type: "link", value: "GPT-3", href: "https://arxiv.org/abs/2005.14165" },
-          { type: "text", value: ". Learned new tasks from a few examples in the prompt. No retraining." },
-        ],
-        [
-          { type: "link", value: "The OpenAI API", href: "https://openai.com/index/openai-api/" },
-          { type: "text", value: ". Outsiders could build on a large model for the first time." },
-        ],
+        {
+          text: [
+            { type: "link", value: "Scaling Laws", href: "https://arxiv.org/abs/2001.08361" },
+            { type: "text", value: ". Loss falls as a power law. You could predict a model before building it." },
+          ],
+          lane: "research",
+        },
+        {
+          text: [
+            { type: "link", value: "Meena", href: "https://arxiv.org/abs/2001.09977" },
+            { type: "text", value: ". The largest training run on record at the time, at 1.1e23." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "GPT-3", href: "https://arxiv.org/abs/2005.14165" },
+            { type: "text", value: ". Learned new tasks from a few examples in the prompt. No retraining." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "The OpenAI API", href: "https://openai.com/index/openai-api/" },
+            { type: "text", value: ". Outsiders could build on a large model for the first time." },
+          ],
+          lane: "product",
+        },
     ],
   },
   2021: {
     id: "learning-transferable-visual",
     companies: [{ id: "openai", name: "OpenAI" }, { id: "google", name: "Google DeepMind" }, { id: "microsoft", name: "Microsoft" }],
     events: [
-        [
-          { type: "link", value: "CLIP", href: "https://arxiv.org/abs/2103.00020" },
-          { type: "text", value: ". Learned pictures from web captions. Recognized anything you could describe." },
-        ],
-        [
-          { type: "link", value: "Switch Transformer", href: "https://arxiv.org/abs/2101.03961" },
-          { type: "text", value: ". A trillion parameters, at flat cost per word." },
-        ],
-        [
-          { type: "link", value: "Wu Dao 2.0", href: "https://www.engadget.com/chinas-gigantic-multi-modal-ai-is-no-one-trick-pony-211414388.html" },
-          { type: "text", value: ". China took the compute record, five times over." },
-        ],
-        [
-          { type: "link", value: "LoRA", href: "https://arxiv.org/abs/2106.09685" },
-          { type: "text", value: ". Fine-tune a giant model on one GPU. Adaptation got cheap." },
-        ],
+        {
+          text: [
+            { type: "link", value: "CLIP", href: "https://arxiv.org/abs/2103.00020" },
+            { type: "text", value: ". Learned pictures from web captions. Recognized anything you could describe." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "Switch Transformer", href: "https://arxiv.org/abs/2101.03961" },
+            { type: "text", value: ". A trillion parameters, at flat cost per word." },
+          ],
+          lane: "research",
+        },
+        {
+          text: [
+            { type: "link", value: "Wu Dao 2.0", href: "https://www.engadget.com/chinas-gigantic-multi-modal-ai-is-no-one-trick-pony-211414388.html" },
+            { type: "text", value: ". China took the compute record, five times over." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "LoRA", href: "https://arxiv.org/abs/2106.09685" },
+            { type: "text", value: ". Fine-tune a giant model on one GPU. Adaptation got cheap." },
+          ],
+          lane: "research",
+        },
     ],
   },
   2022: {
     id: "training-language-models-to-",
     companies: [{ id: "openai", name: "OpenAI" }, { id: "google", name: "Google DeepMind" }],
     events: [
-        [
-          { type: "link", value: "InstructGPT", href: "https://arxiv.org/abs/2203.02155" },
-          { type: "text", value: ". Rank the answers, train on the rankings. The recipe behind ChatGPT." },
-        ],
-        [
-          { type: "link", value: "Chinchilla", href: "https://arxiv.org/abs/2203.15556" },
-          { type: "text", value: ". Everyone had been training models too big on far too little data." },
-        ],
-        [
-          { type: "link", value: "Stable Diffusion", href: "https://stability.ai/news/stable-diffusion-public-release" },
-          { type: "text", value: ". Open weights, no waitlist. Anyone could make pictures." },
-        ],
-        [
-          { type: "link", value: "ChatGPT", href: "https://openai.com/index/chatgpt/" },
-          { type: "text", value: ". A research preview, put on the web for free. Everything changed in a week." },
-        ],
+        {
+          text: [
+            { type: "link", value: "InstructGPT", href: "https://arxiv.org/abs/2203.02155" },
+            { type: "text", value: ". Rank the answers, train on the rankings. The recipe behind ChatGPT." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "Chinchilla", href: "https://arxiv.org/abs/2203.15556" },
+            { type: "text", value: ". Everyone had been training models too big on far too little data." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "Stable Diffusion", href: "https://stability.ai/news/stable-diffusion-public-release" },
+            { type: "text", value: ". Open weights, no waitlist. Anyone could make pictures." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "ChatGPT", href: "https://openai.com/index/chatgpt/" },
+            { type: "text", value: ". A research preview, put on the web for free. Everything changed in a week." },
+          ],
+          lane: "product",
+        },
     ],
   },
   2023: {
     id: "chatgpt-reaches-100-million-",
     companies: [{ id: "openai", name: "OpenAI" }, { id: "microsoft", name: "Microsoft" }, { id: "google", name: "Google DeepMind" }],
     events: [
-        [
-          { type: "link", value: "ChatGPT hit 100 million users", href: "https://www.reuters.com/technology/chatgpt-sets-record-fastest-growing-user-base-analyst-note-2023-02-01/" },
-          { type: "text", value: ". Two months. TikTok had taken nine." },
-        ],
-        [
-          { type: "link", value: "GPT-4", href: "https://arxiv.org/abs/2303.08774" },
-          { type: "text", value: ". Nearly eight times the compute of anything before it." },
-        ],
-        [
-          { type: "link", value: "Sparks of AGI", href: "https://arxiv.org/abs/2303.12712" },
-          { type: "text", value: ". Microsoft researchers said the quiet part out loud." },
-        ],
-        [
-          { type: "link", value: "Gemini 1.0 Ultra", href: "https://storage.googleapis.com/deepmind-media/gemini/gemini_1_report.pdf" },
-          { type: "text", value: ". Took the training-compute record to 5.0e25, 2.4x the previous best." },
-        ],
+        {
+          text: [
+            { type: "link", value: "ChatGPT hit 100 million users", href: "https://www.reuters.com/technology/chatgpt-sets-record-fastest-growing-user-base-analyst-note-2023-02-01/" },
+            { type: "text", value: ". Two months. TikTok had taken nine." },
+          ],
+          lane: "product",
+        },
+        {
+          text: [
+            { type: "link", value: "GPT-4", href: "https://arxiv.org/abs/2303.08774" },
+            { type: "text", value: ". Nearly eight times the compute of anything before it." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "Sparks of AGI", href: "https://arxiv.org/abs/2303.12712" },
+            { type: "text", value: ". Microsoft researchers said the quiet part out loud." },
+          ],
+          lane: "research",
+        },
+        {
+          text: [
+            { type: "link", value: "Gemini 1.0 Ultra", href: "https://storage.googleapis.com/deepmind-media/gemini/gemini_1_report.pdf" },
+            { type: "text", value: ". Took the training-compute record to 5.0e25, 2.4x the previous best." },
+          ],
+          lane: "capability",
+        },
     ],
   },
   2024: {
     id: "openai-opens-the-gpt-store-a",
     companies: [{ id: "openai", name: "OpenAI" }, { id: "eu", name: "European Union" }, { id: "google", name: "Google DeepMind" }],
     events: [
-        [
-          { type: "link", value: "The GPT Store", href: "https://openai.com/index/introducing-the-gpt-store/" },
-          { type: "text", value: ". ChatGPT became a platform other people build on." },
-        ],
-        [
-          { type: "link", value: "ESM3", href: "https://www.evolutionaryscale.ai/blog/esm3-release" },
-          { type: "text", value: ". Designed a fluorescent protein that evolution never found." },
-        ],
-        [
-          { type: "link", value: "The EU AI Act", href: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj" },
-          { type: "text", value: ". The first comprehensive AI law anywhere became binding." },
-        ],
-        [
-          { type: "link", value: "AlphaProteo", href: "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphaproteo-generates-novel-proteins-for-biology-and-health-research/AlphaProteo2024.pdf" },
-          { type: "text", value: ". Designed proteins that bind to order, not by search." },
-        ],
+        {
+          text: [
+            { type: "link", value: "The GPT Store", href: "https://openai.com/index/introducing-the-gpt-store/" },
+            { type: "text", value: ". ChatGPT became a platform other people build on." },
+          ],
+          lane: "product",
+        },
+        {
+          text: [
+            { type: "link", value: "ESM3", href: "https://www.evolutionaryscale.ai/blog/esm3-release" },
+            { type: "text", value: ". Designed a fluorescent protein that evolution never found." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "The EU AI Act", href: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj" },
+            { type: "text", value: ". The first comprehensive AI law anywhere became binding." },
+          ],
+          lane: "policy",
+        },
+        {
+          text: [
+            { type: "link", value: "AlphaProteo", href: "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphaproteo-generates-novel-proteins-for-biology-and-health-research/AlphaProteo2024.pdf" },
+            { type: "text", value: ". Designed proteins that bind to order, not by search." },
+          ],
+          lane: "capability",
+        },
     ],
   },
   2025: {
     id: "deepseek-r1-incentivizing-re",
     companies: [{ id: "deepseek", name: "DeepSeek" }, { id: "eu", name: "European Union" }, { id: "openai", name: "OpenAI" }, { id: "google", name: "Google DeepMind" }],
     events: [
-        [
-          { type: "link", value: "DeepSeek-R1", href: "https://arxiv.org/abs/2501.12948" },
-          { type: "text", value: ". Reasoning trained by reinforcement alone, then given away free." },
-        ],
-        [
-          { type: "link", value: "Europe's first AI bans", href: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" },
-          { type: "text", value: ". Social scoring and manipulative AI became illegal." },
-        ],
-        [
-          { type: "link", value: "GPT-4.5", href: "https://openai.com/index/introducing-gpt-4-5/" },
-          { type: "text", value: ". The last of the big pretrained models before reasoning took over." },
-        ],
-        [
-          { type: "link", value: "Gemini certified at IMO gold", href: "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" },
-          { type: "text", value: ". The first officially graded gold by a machine." },
-        ],
+        {
+          text: [
+            { type: "link", value: "DeepSeek-R1", href: "https://arxiv.org/abs/2501.12948" },
+            { type: "text", value: ". Reasoning trained by reinforcement alone, then given away free." },
+          ],
+          lane: "research",
+        },
+        {
+          text: [
+            { type: "link", value: "Europe's first AI bans", href: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" },
+            { type: "text", value: ". Social scoring and manipulative AI became illegal." },
+          ],
+          lane: "policy",
+        },
+        {
+          text: [
+            { type: "link", value: "GPT-4.5", href: "https://openai.com/index/introducing-gpt-4-5/" },
+            { type: "text", value: ". The last of the big pretrained models before reasoning took over." },
+          ],
+          lane: "capability",
+        },
+        {
+          text: [
+            { type: "link", value: "Gemini certified at IMO gold", href: "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" },
+            { type: "text", value: ". The first officially graded gold by a machine." },
+          ],
+          lane: "firsts",
+        },
     ],
   },
   2026: {
     id: "openai-announces-chatgpt-has",
     companies: [{ id: "openai", name: "OpenAI" }, { id: "meta", name: "Meta AI" }],
     events: [
-        [
-          { type: "link", value: "900 million people a week", href: "https://openai.com/index/scaling-ai-for-everyone/" },
-          { type: "text", value: ". ChatGPT became the largest consumer product in AI, by a distance." },
-        ],
-        [
-          { type: "link", value: "Muse Spark", href: "https://ai.meta.com/blog/introducing-muse-spark-msl/" },
-          { type: "text", value: ". Meta's reset: Llama 4 quality on a tenth of the training compute." },
-        ],
-        [
-          { type: "link", value: "An Erdos conjecture fell", href: "https://openai.com/index/model-disproves-discrete-geometry-conjecture/" },
-          { type: "text", value: ". Open since 1946. A machine found the counterexample." },
-        ],
-        [
-          { type: "link", value: "A 50-year conjecture, proved", href: "https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_proof.pdf" },
-          { type: "text", value: ". Cycle Double Cover, open since the 1970s, settled in under an hour." },
-        ],
+        {
+          text: [
+            { type: "link", value: "900 million people a week", href: "https://openai.com/index/scaling-ai-for-everyone/" },
+            { type: "text", value: ". ChatGPT became the largest consumer product in AI, by a distance." },
+          ],
+          lane: "product",
+        },
+        {
+          text: [
+            { type: "link", value: "Muse Spark", href: "https://ai.meta.com/blog/introducing-muse-spark-msl/" },
+            { type: "text", value: ". Meta's reset: Llama 4 quality on a tenth of the training compute." },
+          ],
+          lane: "product",
+        },
+        {
+          text: [
+            { type: "link", value: "An Erdos conjecture fell", href: "https://openai.com/index/model-disproves-discrete-geometry-conjecture/" },
+            { type: "text", value: ". Open since 1946. A machine found the counterexample." },
+          ],
+          lane: "firsts",
+        },
+        {
+          text: [
+            { type: "link", value: "A 50-year conjecture, proved", href: "https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_proof.pdf" },
+            { type: "text", value: ". Cycle Double Cover, open since the 1970s, settled in under an hour." },
+          ],
+          lane: "firsts",
+        },
     ],
   },
 }

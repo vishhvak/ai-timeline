@@ -18,6 +18,7 @@ import {
   getLifelineEventKey,
   LifelineEventText,
 } from "./lifeline-event"
+import { getLifelineEventLane, LifelineLaneDot } from "./lifeline-lane"
 import { useLifelineFireworks } from "./lifeline-fireworks"
 import {
   LifelineLightbox,
@@ -60,6 +61,7 @@ function LifelineVerticalEvent({ event }: { event: LifelineEvent }) {
   const fireworks = useLifelineFireworks()
   const image = getLifelineEventImage(event)
   const effect = getLifelineEventEffect(event)
+  const lane = getLifelineEventLane(event)
   const textRef = useRef<HTMLParagraphElement>(null)
   const aspectRef = useRef(3 / 4)
   const [lightboxStart, setLightboxStart] =
@@ -105,7 +107,7 @@ function LifelineVerticalEvent({ event }: { event: LifelineEvent }) {
       <p
         ref={textRef}
         className={cn(
-          "max-w-[18rem] text-left text-[14px] leading-[1.55] tracking-[-0.01em]",
+          "relative max-w-[18rem] text-left text-[14px] leading-[1.55] tracking-[-0.01em]",
           (image || effect) && "cursor-pointer",
         )}
         onClick={
@@ -116,6 +118,7 @@ function LifelineVerticalEvent({ event }: { event: LifelineEvent }) {
               : undefined
         }
       >
+        {lane && <LifelineLaneDot lane={lane} />}
         <LifelineEventText event={event} />
         {image && (
           // Glued to the last word with a no-break space so the icon

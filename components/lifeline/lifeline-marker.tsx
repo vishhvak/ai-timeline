@@ -10,6 +10,7 @@ import {
 } from "./lifeline-event"
 import { useLifelineFireworks } from "./lifeline-fireworks"
 import { useLifelineHoverImage } from "./lifeline-hover-image"
+import { getLifelineEventLane, LifelineLaneDot } from "./lifeline-lane"
 import { aggregateLifelinePeople, LifelinePeople } from "./lifeline-people"
 import type { LifelineMarker } from "./types"
 
@@ -118,12 +119,13 @@ export const LifelineMarkerColumn = forwardRef<
                 {marker.events.map((event, index) => {
                   const image = getLifelineEventImage(event)
                   const effect = getLifelineEventEffect(event)
+                  const lane = getLifelineEventLane(event)
 
                   return (
                     <p
                       key={getLifelineEventKey(event, index)}
                       className={cn(
-                        "max-w-[18rem] text-left text-[14px] leading-[1.55] tracking-[-0.01em]",
+                        "relative max-w-[18rem] text-left text-[14px] leading-[1.55] tracking-[-0.01em]",
                         effect && "cursor-pointer",
                       )}
                       data-lifeline-interactive={effect ? "" : undefined}
@@ -141,6 +143,7 @@ export const LifelineMarkerColumn = forwardRef<
                           : undefined
                       }
                     >
+                      {lane && <LifelineLaneDot lane={lane} />}
                       <LifelineEventText event={event} />
                       {image && (
                         // Glued to the last word with a no-break space so

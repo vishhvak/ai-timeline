@@ -55,6 +55,11 @@ export interface LifelineEventObject {
   text: string | LifelineEventSegment[]
   image?: LifelineEventImage
   effect?: LifelineEventEffect
+  /**
+   * Which kind of event this is. Drives the coloured dot in the left margin
+   * and the legend. See lifeline-lane.tsx.
+   */
+  lane?: string
 }
 
 export type LifelineEvent =

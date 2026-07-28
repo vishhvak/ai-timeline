@@ -1,4 +1,4 @@
-import type { ComponentType } from "react"
+import type { ComponentType, CSSProperties } from "react"
 import { cn } from "@/lib/utils"
 
 export type CompanyIconId = string
@@ -7,6 +7,14 @@ export interface CompanyIconEntry {
   icon: ComponentType<{ className?: string }>
   /** Tailwind size for the mark — wordmarks want a wide box. */
   sizeClassName?: string
+  /**
+   * Brand colours. Supplying both is what lets the mark stay legible on each
+   * theme: Anthropic, X, Kimi and Moonshot are all near-black and disappear
+   * against the dark background, so their dark value is white rather than
+   * their real brand hex.
+   */
+  light?: string
+  dark?: string
 }
 
 const registry: Record<string, CompanyIconEntry> = {}
@@ -41,13 +49,25 @@ export function CompanyIcon({
 
   if (entry) {
     const Icon = entry.icon
+    const branded = Boolean(entry.light && entry.dark)
     return (
       <span
         className={cn(
-          "inline-flex shrink-0 items-center justify-center text-black transition-colors duration-300 dark:text-white",
+          "inline-flex shrink-0 items-center justify-center transition-colors duration-300",
+          branded
+            ? "text-[var(--brand)] dark:text-[var(--brand-dark)]"
+            : "text-black dark:text-white",
           entry.sizeClassName ?? "h-4 w-4",
           className,
         )}
+        style={
+          branded
+            ? ({
+                "--brand": entry.light,
+                "--brand-dark": entry.dark,
+              } as CSSProperties)
+            : undefined
+        }
         aria-label={label}
         title={label}
       >

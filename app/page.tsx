@@ -5,8 +5,12 @@ import {
   LifelineShell,
   LifelineStage,
 } from "@/components/lifeline-shell"
+import { LifelineLaneLegend } from "@/components/lifeline/lifeline-lane"
 import { ThemeSwitcher } from "@/components/theme-switcher"
 import { aiTimeline } from "@/lib/ai-timeline"
+// Side-effect import: fills the company-icon registry before the first marker
+// renders, so lab marks appear as real logos rather than initials.
+import "@/components/lifeline/register-ai-labs"
 
 /**
  * The nav is load-bearing, not decoration: the rail measures its start from
@@ -43,7 +47,9 @@ export default function Page() {
       </LifelineStage>
 
       <LifelineFooter>
-        <p className="text-[13px] leading-relaxed text-zinc-500">
+        <div className="flex w-full flex-col gap-3">
+          <LifelineLaneLegend />
+          <p className="text-[13px] leading-relaxed text-zinc-500">
           {eventCount} events, {aiTimeline.birthYear} to {aiTimeline.endYear}.
           Every line links to a primary source. Model, compute and cluster data
           from{" "}
@@ -64,8 +70,9 @@ export default function Page() {
           >
             CC BY 4.0
           </a>
-          .
-        </p>
+            .
+          </p>
+        </div>
       </LifelineFooter>
     </LifelineShell>
   )

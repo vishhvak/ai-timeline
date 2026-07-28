@@ -477,9 +477,46 @@ const CURATED = (() => {
 })()
 const COPY = CURATED.copy || {}
 
+/**
+ * Source lanes collapse to the five the legend shows. Eight colours would be
+ * decoration; five are distinguishable at 6px and each one earns a word in the
+ * legend. "institution" rides with policy because both describe what people
+ * did about AI rather than what a machine did.
+ */
+const DISPLAY_LANE = {
+  firsts: "firsts",
+  research: "research",
+  capability: "capability",
+  compute: "capability",
+  benchmark: "capability",
+  product: "product",
+  frontier: "product",
+  policy: "policy",
+  institution: "policy",
+}
+
 /** Lines longer than this are what made the rail a wall of text. */
 const COPY_BUDGET = 110
 const uncurated = []
+
+/**
+ * Object form rather than a bare segment array, so the event can carry its
+ * lane alongside its text. That lane is what colours the dot in the margin.
+ */
+function laneWrapped(e, title, summary) {
+  const lane = DISPLAY_LANE[e.lane]
+  const segments =
+    `[\n` +
+    `            { type: "link", value: ${q(title)}, href: ${q(e.url)} },\n` +
+    `            { type: "text", value: ${q(`. ${summary}`)} },\n` +
+    `          ]`
+  return [
+    "        {",
+    `          text: ${segments},`,
+    ...(lane ? [`          lane: ${q(lane)},`] : []),
+    "        },",
+  ].join("\n")
+}
 
 function emitEvent(e) {
   const override = COPY[e.url]
@@ -489,12 +526,7 @@ function emitEvent(e) {
     // Adversarial Networks" to "GANs" made the audit report it missing while
     // it sat on the rail.
     // A curated line is final: appending the metric would undo the edit.
-    return [
-      "        [",
-      `          { type: "link", value: ${q(override.title)}, href: ${q(e.url)} },`,
-      `          { type: "text", value: ${q(`. ${override.summary}`)} },`,
-      "        ],",
-    ].join("\n")
+    return laneWrapped(e, override.title, override.summary)
   }
   if (e.title.length + e.summary.length > COPY_BUDGET) {
     uncurated.push(`${e.year}  ${e.title.length + e.summary.length}c  ${e.url}`)
@@ -516,15 +548,9 @@ function emitEvent(e) {
     // significant."
     summary.toLowerCase().replace(/\.$/, "") === e.metric.toLowerCase().replace(/\.$/, "")
   if (e.metric && !alreadySaid) summary = `${summary} ${e.metric}.`
-  if (!e.url) return `        ${q(`${e.title}. ${summary}`)},`
   // Title carries the citation. A reader scanning the rail sees what happened
   // and can click straight through to the primary source for that claim.
-  return [
-    "        [",
-    `          { type: "link", value: ${q(e.title)}, href: ${q(e.url)} },`,
-    `          { type: "text", value: ${q(`. ${summary}`)} },`,
-    "        ],",
-  ].join("\n")
+  return laneWrapped(e, e.title, summary)
 }
 
 function emit(chosen) {
