@@ -13,10 +13,13 @@ export function LifelineStickyLabels() {
     >
       <div className="flex flex-col items-start text-left">
         <p className="mb-5 h-4 text-[11px] font-medium uppercase leading-4 tracking-[0.08em] text-zinc-500 transition-colors duration-300 dark:text-zinc-600">
-          Age
+          {/* The rail has no birthday, so the stock "Age" row is relabelled:
+              this counts years since AlexNet, which is what birthYear is set
+              to. "Age 14" beside 2026 read as nonsense. */}
+          +Yrs
         </p>
         <p className="mb-6 h-5 text-[11px] font-medium uppercase leading-5 tracking-[0.08em] text-zinc-500 transition-colors duration-300 dark:text-zinc-600">
-          Years
+          Year
         </p>
       </div>
     </div>

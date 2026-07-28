@@ -108,6 +108,8 @@ const ORG_ICONS = [
  */
 function stripEmDashes(text) {
   return text
+    // Same short-trailing-phrase rule as the ASCII case below.
+    .replace(/\s+[—–]\s+((?:\S+\s+){0,2}\S+[.!?]?)$/, ": $1")
     .replace(/\s+[—–]\s+/g, ", ")
     .replace(/[—–]/g, "-")
     .replace(/\s+,/g, ",")
@@ -117,7 +119,11 @@ function stripEmDashes(text) {
 function tidy(text) {
   return stripEmDashes(String(text || "").replace(/\s+/g, " ").trim())
     // Researched summaries carry ASCII "--" as a dash substitute. Same house
-    // rule as the em dash: spaced becomes a comma, joined becomes a hyphen.
+    // rule as the em dash, with one refinement: a dash introducing a short
+    // final phrase is naming the thing just described, so a colon keeps that
+    // sense where a comma destroys it. "...instead of memorizing -- dropout."
+    // became "...instead of memorizing, dropout." until this split out.
+    .replace(/\s+--+\s+((?:\S+\s+){0,2}\S+[.!?]?)$/, ": $1")
     .replace(/\s+--+\s+/g, ", ")
     .replace(/--+/g, "-")
     .replace(/\s+([,.])/g, "$1")

@@ -14,11 +14,11 @@ const milestones: LifelineMilestones = {
     events: [
         [
           { type: "link", value: "Improving neural networks by preventing co-adaptation of feature detectors", href: "https://arxiv.org/abs/1207.0580" },
-          { type: "text", value: ". Randomly zeroing half the neurons each training step stopped co-adaptation, letting bigger nets generalize instead of memorizing, dropout." },
+          { type: "text", value: ". Randomly zeroing half the neurons each training step stopped co-adaptation, letting bigger nets generalize instead of memorizing: dropout." },
         ],
         [
           { type: "link", value: "ImageNet Classification with Deep Convolutional Neural Networks", href: "https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" },
-          { type: "text", value: ". Combined ReLU, dropout, and GPU training to smash the ImageNet benchmark, convincing the field that deep CNNs, not hand-engineered features, were the future. 4.7e17 training compute." },
+          { type: "text", value: ". Combined ReLU, dropout, and GPU training to smash the ImageNet benchmark, convincing the field that deep CNNs, not hand-engineered features: were the future. 4.7e17 training compute." },
         ],
         [
           { type: "link", value: "Bayesian automated hyperparameter tuning", href: "https://arxiv.org/abs/1206.2944" },
@@ -58,7 +58,7 @@ const milestones: LifelineMilestones = {
         ],
         [
           { type: "link", value: "Neural Machine Translation by Jointly Learning to Align and Translate", href: "https://arxiv.org/abs/1409.0473" },
-          { type: "text", value: ". Let a decoder look back at any input word instead of squeezing a whole sentence into one fixed vector, attention's first appearance." },
+          { type: "text", value: ". Let a decoder look back at any input word instead of squeezing a whole sentence into one fixed vector: attention's first appearance." },
         ],
         [
           { type: "link", value: "VGG16", href: "https://arxiv.org/abs/1409.1556" },
@@ -174,7 +174,7 @@ const milestones: LifelineMilestones = {
         ],
         [
           { type: "link", value: "Improving Language Understanding by Generative Pre-Training", href: "https://openai.com/index/language-unsupervised/" },
-          { type: "text", value: ". Showed unsupervised pretraining on raw text plus light fine-tuning beat task-specific architectures on 9 of 12 NLP benchmarks, GPT-1." },
+          { type: "text", value: ". Showed unsupervised pretraining on raw text plus light fine-tuning beat task-specific architectures on 9 of 12 NLP benchmarks: GPT-1." },
         ],
         [
           { type: "link", value: "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding", href: "https://arxiv.org/abs/1810.04805" },
