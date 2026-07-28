@@ -62,8 +62,9 @@ function ZoomControl({
       role="group"
       aria-label="Timeline detail"
       // Sits over the rail rather than in the nav so it stays reachable at any
-      // scroll position on a rail that scrolls sideways.
-      className="pointer-events-auto absolute right-6 top-4 z-40 flex items-center gap-0.5 rounded-lg bg-white/80 p-0.5 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] backdrop-blur-sm dark:bg-black/70 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
+      // scroll position on a rail that scrolls sideways. top-20 clears the
+      // 64px fixed nav, which was covering it at top-4.
+      className="pointer-events-auto absolute right-6 top-20 z-40 flex items-center gap-0.5 rounded-lg bg-white/80 p-0.5 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] backdrop-blur-sm dark:bg-black/70 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
     >
       {(
         [

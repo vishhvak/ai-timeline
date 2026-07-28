@@ -15,9 +15,12 @@ import { aiTimelineMonths, aiTimelineYears } from "@/lib/ai-timeline"
  * LifelineShell. Remove the nav and the rail runs edge to edge instead.
  */
 export default function Page() {
+  // Counted per rail, not summed: the two rails are two views of one pool, so
+  // adding them double-counts every event that appears on both.
   const countEvents = (record: { markers: { events: unknown[] }[] }) =>
     record.markers.reduce((n, m) => n + m.events.length, 0)
-  const eventCount = countEvents(aiTimelineYears) + countEvents(aiTimelineMonths)
+  const monthCount = countEvents(aiTimelineMonths)
+  const yearCount = countEvents(aiTimelineYears)
   const linkClass =
     "underline decoration-zinc-400 underline-offset-2 transition-colors hover:text-black dark:decoration-zinc-700 dark:hover:text-white"
 
@@ -43,8 +46,8 @@ export default function Page() {
         <div className="flex w-full flex-col gap-3">
           <LifelineLaneLegend />
           <p className="text-[13px] leading-relaxed text-zinc-500">
-            {eventCount} events, 2012 to 2026. Every line links to a primary
-            source. Model, compute and cluster data
+            {monthCount} events month by month since 2022, {yearCount} more
+            across 2012 to 2026. Every line links to a primary source. Model, compute and cluster data
           from{" "}
           <a
             href="https://epoch.ai/data"
