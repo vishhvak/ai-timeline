@@ -1,6 +1,9 @@
 "use client"
 
 import { useLayoutEffect, useState } from "react"
+// Side-effect import: fills the company-icon registry inside the client
+// bundle, where the markers actually render.
+import "./register-ai-labs"
 import { cn } from "@/lib/utils"
 import { LifelineDesktop } from "./lifeline-desktop"
 import { LifelineFireworksProvider } from "./lifeline-fireworks"
