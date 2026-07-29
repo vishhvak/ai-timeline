@@ -26,7 +26,18 @@ export default function Page() {
 
   return (
     <LifelineShell>
+      {/*
+        Nav and footer share one width, and the rail measures its start and end
+        from the nav, so these two containerClassName values must stay in sync
+        or the rail stops short of the footer's edge.
+
+        max-w-5xl was the stock cap, which on a wide screen left both blocks
+        crushed into a 1024px island while the rail itself ran full-bleed: the
+        legend wrapped onto two lines and the attribution split "CC BY 4.0"
+        onto its own. Uncapped, all three agree.
+      */}
       <LifelineNav
+        containerClassName="mx-auto flex w-full max-w-none items-center px-8"
         logo={
           <span className="lifeline-display text-[15px] tracking-[-0.01em]">
             A short history of AI
@@ -52,11 +63,10 @@ export default function Page() {
       {/* h-auto is load-bearing: `cn` is tailwind-merge, and it treats `h-16`
           and `sm:h-16` as different variants, so the base height survives
           unless it is explicitly replaced. */}
-      <LifelineFooter containerClassName="mx-auto flex h-auto w-full max-w-5xl flex-col items-start gap-2 px-6 py-3 sm:h-16 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:py-0">
+      <LifelineFooter containerClassName="mx-auto flex h-auto w-full max-w-none flex-col items-start gap-2 px-8 py-3 sm:h-16 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:py-0">
         <LifelineLaneLegend />
         <p className="text-[13px] leading-normal text-zinc-500 sm:text-right">
-          {total} events, every one linked to a primary source. Model and
-          compute data from{" "}
+          {total} events, each linked to a primary source. Data from{" "}
           <a
             href="https://epoch.ai/data"
             target="_blank"
@@ -65,10 +75,11 @@ export default function Page() {
           >
             Epoch AI
           </a>
-          {", "}
+          {" "}
           {/* nowrap so the licence name can never split across the wrap, which
               is what made the old footer look broken. */}
           <span className="whitespace-nowrap">
+            (
             <a
               href="https://creativecommons.org/licenses/by/4.0/"
               target="_blank"
@@ -77,7 +88,7 @@ export default function Page() {
             >
               CC BY 4.0
             </a>
-            .
+            ).
           </span>
         </p>
       </LifelineFooter>
