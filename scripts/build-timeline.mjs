@@ -663,11 +663,18 @@ function emitMonths(chosen) {
   return lines.join("\n")
 }
 
-const MONTH_LABELS = Array.from({ length: MONTH_LAST_INDEX + 1 }, (_, i) => {
-  const year = MONTH_START_YEAR + Math.floor(i / 12)
-  const month = i % 12
-  return { label: MONTH_NAMES[month], age: month === 0 || i === 0 ? String(year) : "" }
-})
+/**
+ * Every month carries its year, not just January.
+ *
+ * Printing it only at the year boundary looked tidy and was unusable: scroll
+ * to "May Jun Jul" and the YEAR row above them is empty, so there is nothing
+ * on screen saying which year you are in. The row is labelled YEAR; it should
+ * have a year in it.
+ */
+const MONTH_LABELS = Array.from({ length: MONTH_LAST_INDEX + 1 }, (_, i) => ({
+  label: MONTH_NAMES[i % 12],
+  age: String(MONTH_START_YEAR + Math.floor(i / 12)),
+}))
 
 const pool = loadPool()
 const deduped = dedupe(pool)
